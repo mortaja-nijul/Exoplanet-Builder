@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --void-950: #05060A;
+    --void-900: #0B0E17;
+    --nebula-600: #5B3CFF;
+    --nebula-400: #8C6BFF;
+    --plasma-500: #00E5C7;
+    --solar-500: #FF9C3E;
+    --danger-500: #FF4D4D;
+    --success-500: #37F2A0;
+    --text-primary: #F4F6FB;
+    --text-muted: #9BA3B4;
+  }
+
+  /* Day Mode Theme (Bright Solar Research Laboratory) */
+  .day-mode {
+    --void-950: #EBF1F6;
+    --void-900: #FFFFFF;
+    --nebula-600: #4338CA;
+    --nebula-400: #4F46E5;
+    --plasma-500: #0284C7;
+    --solar-500: #EA580C;
+    --danger-500: #DC2626;
+    --success-500: #059669;
+    --text-primary: #0F172A;
+    --text-muted: #334155;
+  }
+
+  /* High Contrast mode overrides */
+  .high-contrast {
+    --void-950: #000000;
+    --void-900: #111111;
+    --nebula-600: #7C3AED;
+    --nebula-400: #A78BFA;
+    --plasma-500: #00FFFF;
+    --solar-500: #FFB700;
+    --danger-500: #FF0000;
+    --success-500: #00FF66;
+    --text-primary: #FFFFFF;
+    --text-muted: #E2E8F0;
+  }
+
+  body {
+    background-color: var(--void-950);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  /* Large text mode scaling */
+  .large-text-mode {
+    font-size: 1.22rem;
+  }
+}
+
+.font-display {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Space Grotesk', 'Orbitron', sans-serif;
+}
+
+/* Kiosk Glass Panel Styling */
+.glass-panel {
+  background: rgba(11, 14, 23, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-interactive {
+  background: rgba(11, 14, 23, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover, .glass-panel-interactive:focus-within {
+  border-color: rgba(0, 229, 199, 0.4);
+  box-shadow: 0 0 20px rgba(0, 229, 199, 0.15);
+}
+
+/* Day Mode Glass Panels */
+.day-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 30px 0 rgba(15, 23, 42, 0.08);
+  color: #0F172A;
+}
+
+.day-mode .glass-panel-interactive {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  color: #0F172A;
+}
+
+.day-mode .glass-panel-interactive:hover,
+.day-mode .glass-panel-interactive:focus-within {
+  border-color: #0284C7;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.2);
+}
+
+.high-contrast .glass-panel,
+.high-contrast .glass-panel-interactive {
+  background: #0D111A;
+  border: 2px solid #00FFFF;
+}
+
+/* Custom Scrollbar for Kiosk */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 6, 10, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 107, 255, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 199, 0.6);
+}
+
+/* Radial Knob Glows */
+.knob-glow {
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 229, 199, 0.2);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+

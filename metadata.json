@@ -1,0 +1,6 @@
+{
+  "name": "Exoplanet Builder",
+  "description": "Interactive museum kiosk 3D planet generator and habitability simulator for space science exhibits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
