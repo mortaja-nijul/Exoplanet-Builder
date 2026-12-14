@@ -339,7 +339,7 @@ Exoplanet-Builder/
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/mortaja-nijul/Exoplanet-Builder.git
 cd Exoplanet-Builder
 ```
 
