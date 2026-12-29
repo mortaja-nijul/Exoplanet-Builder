@@ -78,27 +78,27 @@ export const HabitabilityGauge: React.FC = () => {
               <span className={`text-4xl sm:text-5xl font-display font-bold tracking-tighter tabular-nums ${colors.text}`}>
                 {animatedScore}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#94A3B8]">Score</span>
+              <span className="text-[11px] font-medium text-[#94A3B8]">Score</span>
             </div>
           </div>
 
           {/* Classification & Status Summary */}
           <div className="flex flex-col gap-1 text-left">
-            <div className="flex items-center gap-2">
-              <span className={`text-xs font-mono font-bold uppercase px-2 py-0.5 rounded border ${colors.bg}`}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap border ${colors.bg}`}>
                 {habitability.classification}
               </span>
               {habitability.totalScore >= 70 && appMode !== 'RESULT' && (
                 <button
                   onClick={() => setAppMode('RESULT')}
-                  className="bg-[#34D399] text-black font-bold text-xs px-2.5 py-1 rounded-lg animate-pulse hover:bg-[#34D399]/90 transition-all cursor-pointer"
+                  className="bg-[#34D399] text-[#052e1f] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   Claim Certificate
                 </button>
               )}
             </div>
 
-            <p className="text-base font-semibold text-[#E2E8F0] leading-snug">
+            <p className="text-base font-medium text-[#E2E8F0] leading-snug">
               {habitability.statusReadout}
             </p>
 
@@ -112,36 +112,36 @@ export const HabitabilityGauge: React.FC = () => {
         </div>
 
         {/* Right Quick Telemetry Chips */}
-        <div className="grid grid-cols-2 gap-2 shrink-0 text-left font-mono text-xs w-full sm:w-auto">
-          <div className="bg-black/30 p-2 rounded-xl border border-white/5 flex items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 shrink-0 text-left text-sm w-full sm:w-auto">
+          <div className="bg-white/[0.03] px-3 py-2 rounded-xl border border-white/[0.06] flex items-center gap-2.5">
             <Thermometer className="w-4 h-4 text-[#FBBF24]" />
             <div>
-              <div className="text-[10px] text-[#94A3B8]">Surface Temp</div>
-              <div className="text-white font-bold">{habitability.surfaceTempCelsius}°C ({habitability.surfaceTempKelvin}K)</div>
+              <div className="text-[11px] text-[#94A3B8]">Surface Temp</div>
+              <div className="text-white font-semibold tabular-nums">{habitability.surfaceTempCelsius}°C ({habitability.surfaceTempKelvin}K)</div>
             </div>
           </div>
 
-          <div className="bg-black/30 p-2 rounded-xl border border-white/5 flex items-center gap-2">
+          <div className="bg-white/[0.03] px-3 py-2 rounded-xl border border-white/[0.06] flex items-center gap-2.5">
             <Droplets className="w-4 h-4 text-[#3B82F6]" />
             <div>
-              <div className="text-[10px] text-[#94A3B8]">Water State</div>
-              <div className="text-white font-bold capitalize">{habitability.waterState}</div>
+              <div className="text-[11px] text-[#94A3B8]">Water State</div>
+              <div className="text-white font-semibold tabular-nums capitalize">{habitability.waterState}</div>
             </div>
           </div>
 
-          <div className="bg-black/30 p-2 rounded-xl border border-white/5 flex items-center gap-2">
+          <div className="bg-white/[0.03] px-3 py-2 rounded-xl border border-white/[0.06] flex items-center gap-2.5">
             <Gauge className="w-4 h-4 text-[#22D3EE]" />
             <div>
-              <div className="text-[10px] text-[#94A3B8]">Surface Gravity</div>
-              <div className="text-white font-bold">{habitability.derivedGravityG} g</div>
+              <div className="text-[11px] text-[#94A3B8]">Surface Gravity</div>
+              <div className="text-white font-semibold tabular-nums">{habitability.derivedGravityG} g</div>
             </div>
           </div>
 
-          <div className="bg-black/30 p-2 rounded-xl border border-white/5 flex items-center gap-2">
+          <div className="bg-white/[0.03] px-3 py-2 rounded-xl border border-white/[0.06] flex items-center gap-2.5">
             <Compass className="w-4 h-4 text-[#60A5FA]" />
             <div>
-              <div className="text-[10px] text-[#94A3B8]">Greenhouse +</div>
-              <div className="text-white font-bold">+{habitability.greenhouseWarmingK} K</div>
+              <div className="text-[11px] text-[#94A3B8]">Greenhouse +</div>
+              <div className="text-white font-semibold tabular-nums">+{habitability.greenhouseWarmingK} K</div>
             </div>
           </div>
         </div>
@@ -155,17 +155,17 @@ export const HabitabilityGauge: React.FC = () => {
         >
           <span className="flex items-center gap-1.5 font-semibold">
             <Info className="w-4 h-4 text-[#22D3EE]" />
-            {t.howItWorks} (Museum Science Model)
+            {t.howItWorks}
           </span>
-          <span className="flex items-center gap-1 font-mono text-[11px] text-[#22D3EE]">
-            {showFormula ? 'Hide Formula' : 'Show Formula'}
+          <span className="flex items-center gap-1 text-xs text-[#22D3EE]">
+            {showFormula ? 'Hide formula' : 'Show formula'}
             {showFormula ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
         </button>
 
         {showFormula && (
           <div className="mt-3 bg-black/40 rounded-xl p-4 border border-white/10 text-xs flex flex-col gap-3 font-sans">
-            <div className="font-mono text-[#22D3EE] bg-[#22D3EE]/10 p-2.5 rounded-lg border border-[#22D3EE]/20">
+            <div className="text-[#22D3EE] bg-[#22D3EE]/10 p-2.5 rounded-lg border border-[#22D3EE]/20">
               Score = (Distance × 0.35) + (Breathability × 0.30) + (Pressure × 0.20) + (Gravity × 0.15)
             </div>
 
@@ -173,7 +173,7 @@ export const HabitabilityGauge: React.FC = () => {
               <div className="bg-white/5 p-2.5 rounded-lg border border-white/5">
                 <div className="font-semibold text-white mb-1 flex justify-between">
                   <span>Stellar Zone</span>
-                  <span className="text-[#22D3EE] font-mono">{habitability.stellarDistanceScore}%</span>
+                  <span className="text-[#22D3EE]">{habitability.stellarDistanceScore}%</span>
                 </div>
                 <p className="text-[11px] text-[#94A3B8]">
                   Equilibrium temp evaluated against liquid water range (273K–373K).
@@ -183,7 +183,7 @@ export const HabitabilityGauge: React.FC = () => {
               <div className="bg-white/5 p-2.5 rounded-lg border border-white/5">
                 <div className="font-semibold text-white mb-1 flex justify-between">
                   <span>Breathability</span>
-                  <span className="text-[#22D3EE] font-mono">{habitability.breathabilityScore}%</span>
+                  <span className="text-[#22D3EE]">{habitability.breathabilityScore}%</span>
                 </div>
                 <p className="text-[11px] text-[#94A3B8]">
                   Requires O₂ partial pressure (0.16–0.30 atm) and low CO₂/CH₄ toxicity.
@@ -193,7 +193,7 @@ export const HabitabilityGauge: React.FC = () => {
               <div className="bg-white/5 p-2.5 rounded-lg border border-white/5">
                 <div className="font-semibold text-white mb-1 flex justify-between">
                   <span>Pressure</span>
-                  <span className="text-[#22D3EE] font-mono">{habitability.pressureScore}%</span>
+                  <span className="text-[#22D3EE]">{habitability.pressureScore}%</span>
                 </div>
                 <p className="text-[11px] text-[#94A3B8]">
                   Evaluates atmosphere retention and surface water phase stability.
@@ -203,7 +203,7 @@ export const HabitabilityGauge: React.FC = () => {
               <div className="bg-white/5 p-2.5 rounded-lg border border-white/5">
                 <div className="font-semibold text-white mb-1 flex justify-between">
                   <span>Gravity</span>
-                  <span className="text-[#22D3EE] font-mono">{habitability.gravityScore}%</span>
+                  <span className="text-[#22D3EE]">{habitability.gravityScore}%</span>
                 </div>
                 <p className="text-[11px] text-[#94A3B8]">
                   Surface gravity derived from planet mass & radius (g = M/R²).

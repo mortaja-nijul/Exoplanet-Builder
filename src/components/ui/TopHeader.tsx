@@ -158,7 +158,7 @@ export const TopHeader: React.FC = () => {
           {menuOpen && (
             <div
               role="menu"
-              className="absolute right-0 top-12 w-72 p-2 rounded-2xl glass-panel shadow-2xl animate-fade-up z-[60]"
+              className="absolute right-0 top-12 w-72 p-2 rounded-2xl bg-[#0F1930] border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] animate-fade-up z-[60]"
             >
               <SectionLabel>{t.appearance}</SectionLabel>
               <div className="grid grid-cols-2 gap-1.5 px-1 pb-2">
@@ -215,7 +215,7 @@ export const TopHeader: React.FC = () => {
           aria-label={t.reset}
         >
           <RotateCcw className="w-4 h-4" />
-          <span className="hidden sm:inline capitalize">{t.reset.toLowerCase()}</span>
+          <span className="hidden sm:inline">{t.reset}</span>
         </button>
       </div>
     </header>

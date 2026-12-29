@@ -98,7 +98,7 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
           {icon && <span className="text-[#22D3EE]">{icon}</span>}
           {label}
         </span>
-        <span className="tabular-nums font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded-full border border-[#22D3EE]/20">
+        <span className="tabular-nums text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded-full border border-[#22D3EE]/20">
           {formattedDisplay}
         </span>
       </div>
@@ -163,7 +163,7 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
       </div>
 
       {/* Min / Max Range Markers */}
-      <div className="w-full flex justify-between text-[10px] text-[#94A3B8] font-mono px-1">
+      <div className="w-full flex justify-between text-[10px] text-[#94A3B8] px-1">
         <span>{min} {unit}</span>
         <span>{max} {unit}</span>
       </div>

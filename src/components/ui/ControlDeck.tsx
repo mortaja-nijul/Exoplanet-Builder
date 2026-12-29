@@ -62,7 +62,7 @@ const ToolButton: React.FC<{
     </span>
     <span className="min-w-0 flex-1">
       <span className="block text-sm font-semibold font-heading text-white truncate">{title}</span>
-      <span className="block text-xs text-[#94A3B8] truncate">{subtitle}</span>
+      <span className="block text-xs text-[#94A3B8] truncate sm:hidden 2xl:block">{subtitle}</span>
     </span>
     {badge ? (
       <span
@@ -106,7 +106,6 @@ export const ControlDeck: React.FC = () => {
           icon={<Radio className="w-5 h-5" />}
           title={t.setiReceiver}
           subtitle={t.setiSub}
-          badge="1.42 GHz"
           accent="#34D399"
           onClick={() => setAppMode('SETI')}
         />
@@ -251,7 +250,7 @@ export const ControlDeck: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
               <RotaryKnob
                 label={t.planetMass}
-                unit="M⊕"
+                unit="× Earth"
                 value={params.massEarth}
                 min={0.1}
                 max={10.0}
@@ -259,12 +258,12 @@ export const ControlDeck: React.FC = () => {
                 onChange={(val) => updateParam('massEarth', val)}
                 icon={<Weight className="w-4 h-4 text-[#60A5FA]" />}
                 subtitle={`${t.surfaceGravity}: ${habitability.derivedGravityG} g`}
-                valueFormatter={(val) => `${val.toFixed(1)} M⊕`}
+                valueFormatter={(val) => `${val.toFixed(1)} × Earth`}
               />
 
               <RotaryKnob
                 label={t.planetRadius}
-                unit="R⊕"
+                unit="× Earth"
                 value={params.radiusEarth}
                 min={0.4}
                 max={2.5}
@@ -272,7 +271,7 @@ export const ControlDeck: React.FC = () => {
                 onChange={(val) => updateParam('radiusEarth', Math.round(val * 100) / 100)}
                 icon={<Ruler className="w-4 h-4 text-[#60A5FA]" />}
                 subtitle={t.radiusSub}
-                valueFormatter={(val) => `${val.toFixed(2)} R⊕`}
+                valueFormatter={(val) => `${val.toFixed(2)} × Earth`}
               />
 
               <div className="glass-panel-interactive rounded-2xl p-4 flex flex-col justify-between gap-3 min-h-[170px] sm:col-span-2 xl:col-span-1">
@@ -281,7 +280,7 @@ export const ControlDeck: React.FC = () => {
                     <Compass className="w-4 h-4 text-[#34D399]" />
                     {t.axialTilt}
                   </span>
-                  <span className="tabular-nums font-mono text-[#34D399] bg-[#34D399]/10 px-2 py-0.5 rounded-full border border-[#34D399]/30 text-xs">
+                  <span className="tabular-nums text-[#34D399] bg-[#34D399]/10 px-2 py-0.5 rounded-full border border-[#34D399]/30 text-xs">
                     {params.axialTiltDeg.toFixed(0)}°
                   </span>
                 </div>

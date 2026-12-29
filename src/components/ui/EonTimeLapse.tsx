@@ -92,7 +92,7 @@ export const EonTimeLapse: React.FC = () => {
           <Clock className="w-4 h-4 text-[#22D3EE]" />
           Geological Eon Time-Lapse (4.5 Billion Years)
         </label>
-        <span className="text-[11px] font-mono text-[#22D3EE] font-bold">
+        <span className="text-[11px] text-[#22D3EE] font-bold">
           {eons.find((e) => e.id === activeEon)?.ageGyr}
         </span>
       </div>
@@ -112,12 +112,12 @@ export const EonTimeLapse: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-[10px] font-mono font-bold uppercase">
+                <span className="text-[10px] font-bold uppercase">
                   {eon.title}
                 </span>
                 {eon.icon}
               </div>
-              <span className="text-[9px] font-mono opacity-70">
+              <span className="text-[9px] opacity-70">
                 {eon.ageGyr}
               </span>
             </button>
@@ -126,7 +126,7 @@ export const EonTimeLapse: React.FC = () => {
       </div>
 
       {/* Active Eon Description */}
-      <p className="text-[11px] text-[#94A3B8] leading-relaxed font-mono bg-white/5 p-2.5 rounded-xl border border-white/5">
+      <p className="text-[11px] text-[#94A3B8] leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/5">
         {eons.find((e) => e.id === activeEon)?.description}
       </p>
     </div>

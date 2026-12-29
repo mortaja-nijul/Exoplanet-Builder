@@ -57,9 +57,10 @@ const AtmosphereLimbMaterial = ({ color }: { color: string }) => {
       varying vec3 vPosition;
       void main() {
         vec3 viewDir = normalize(-vPosition);
+        // Soft fresnel halo: clear in the middle, glowing at the edge
         float rim = 1.0 - max(0.0, dot(vNormal, viewDir));
-        float intensity = pow(rim, 3.2);
-        gl_FragColor = vec4(color, intensity * 0.9);
+        float intensity = pow(rim, 2.6);
+        gl_FragColor = vec4(color, intensity * 0.75);
       }
     `,
   }), [color]);
@@ -70,7 +71,8 @@ const AtmosphereLimbMaterial = ({ color }: { color: string }) => {
       args={[shader]}
       transparent={true}
       blending={THREE.AdditiveBlending}
-      side={THREE.BackSide}
+      side={THREE.FrontSide}
+      depthWrite={false}
     />
   );
 };
@@ -244,12 +246,12 @@ export const PlanetScene: React.FC = () => {
     >
       <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
         <Canvas
-          camera={{ position: [0, 0, 8], fov: 40 }}
+          camera={{ position: [0, 0, 7.3], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
           className="w-full h-full"
         >
           {/* Main Stellar Light Source (Sun) */}
-          <ambientLight intensity={isDayMode ? 0.65 : 0.25} />
+          <ambientLight intensity={isDayMode ? 0.7 : 0.42} />
           <directionalLight
             position={[6, 3, 6]}
             intensity={Math.min(3.5, Math.max(1.0, (isDayMode ? 2.8 : 2.2) / params.distanceAu))}

@@ -74,7 +74,7 @@ export const MixSlider: React.FC = () => {
           <Wind className="w-4 h-4 text-[#22D3EE]" />
           Atmospheric Gas Composition
         </span>
-        <span className="text-xs font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded-full border border-[#22D3EE]/30">
+        <span className="text-xs text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded-full border border-[#22D3EE]/30">
           Auto-Normalized (Total: 100%)
         </span>
       </div>
@@ -109,7 +109,7 @@ export const MixSlider: React.FC = () => {
                   <span style={{ color: gas.color }}>{gas.icon}</span>
                   <span className="text-xs font-semibold text-white">{gas.formula}</span>
                 </div>
-                <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border ${gas.badgeBg}`}>
+                <span className={`text-xs font-bold px-1.5 py-0.5 rounded border ${gas.badgeBg}`}>
                   {val.toFixed(1)}%
                 </span>
               </div>
