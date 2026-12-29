@@ -1,550 +1,114 @@
-# 🪐 Exoplanet Builder
+<div align="center">
 
-### 🌌 Atmospheric Habitability 3D UI
+# Exoplanet Builder
 
-> **An interactive science-museum experience for building, exploring, and analyzing habitable exoplanets in real time.**
+**Design a planet and see whether life could survive there**
 
-<p align="center">
+A 3D science-museum exhibit in the browser. Visitors change the star, the air and the size of a planet, and a habitability score changes with every move.
 
-**🚀 Live Demo:**  
-[**Launch Exoplanet Builder →**](https://exoplanet-builder-603695200346.asia-southeast1.run.app/)
+<a href="https://exoplanet-builder-603695200346.asia-southeast1.run.app/"><img src="https://img.shields.io/badge/Live%20site-6D28D9?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Live site"></a>
+<a href="https://nijul.vercel.app"><img src="https://img.shields.io/badge/Portfolio-16181B?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
 
-</p>
+<img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Three.js-111111?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js">
+<img src="https://img.shields.io/badge/Tailwind%20CSS-4-0E7490?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/Node.js-Express%204-2F6B2F?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Express">
+<img src="https://img.shields.io/badge/Gemini-API-1A56DB?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini API">
 
----
-
-## ✨ Overview
-
-**Exoplanet Builder** is an interactive web-based science museum kiosk experience that allows users to **create and explore their own exoplanets** by modifying planetary and atmospheric parameters.
-
-The application combines **3D visualization, scientific habitability calculations, interactive controls, accessibility features, AI-powered astrobiology analysis, and museum-style discovery modules** into a single immersive interface.
-
-Users can modify parameters such as:
-
-- ☀️ Stellar distance
-- 🌡️ Atmospheric pressure
-- 🪐 Planetary mass & radius
-- 🌍 Axial tilt
-- 💨 Atmospheric gas composition
-- ⭐ Star type
-- 💍 Ring system
-- 🌫️ Atmospheric layer
-
-The system then calculates a real-time **Habitability Score** and provides scientific diagnostics about the simulated planet.
+</div>
 
 ---
 
-## 🎯 Project Goals
+<p align="center"><img src="docs/main.png" width="100%" alt="A blue ringed planet beside its score of 75, temperature, gases and controls"></p>
 
-- 🪐 Create an interactive 3D exoplanet-building experience
-- 🌡️ Visualize planetary and atmospheric changes in real time
-- 📊 Calculate and display a dynamic habitability score
-- 🧑‍🚀 Provide an engaging science-museum kiosk experience
-- ♿ Support accessibility-focused interaction
-- 🤖 Integrate AI-assisted speculative astrobiology analysis
-- 🔭 Provide additional astronomy exploration modules
-- 🎓 Make complex planetary science easier to understand through interaction
-
----
-
-## 🚀 Key Features
-
-### 🪐 Interactive 3D Planet
-
-- Real-time 3D planet visualization
-- Interactive orbit controls
-- Procedurally generated planetary appearance
-- Dynamic atmosphere visualization
-- WebGL rendering using **Three.js + React Three Fiber**
-- Canvas-based fallback renderer when WebGL is unavailable
-
----
-
-### 🌡️ Habitability Engine
-
-The built-in scientific simulation evaluates multiple planetary factors:
-
-| Parameter | Weight |
-|---|---:|
-| ☀️ Stellar Distance / Temperature | 35% |
-| 💨 Atmospheric Breathability | 30% |
-| 🌫️ Atmospheric Pressure | 20% |
-| 🪐 Gravity & Atmospheric Retention | 15% |
-
-The system generates:
-
-- 📊 Overall Habitability Score
-- 🌡️ Surface Temperature
-- 💧 Water State
-- 🪐 Surface Gravity
-- 🌫️ Greenhouse Warming
-- ⚠️ Environmental Warnings
-- 🧬 Planet Classification
-- 🔬 Scientific Diagnostics
-
----
-
-### 💨 Atmospheric Composition
-
-Users can experiment with different atmospheric gases:
-
-- `N₂` — Nitrogen
-- `O₂` — Oxygen
-- `CO₂` — Carbon Dioxide
-- `CH₄` — Methane
-- `H₂O` — Water Vapor
-
-The gas composition is dynamically normalized to maintain a valid atmospheric mixture.
-
----
-
-### 🎛️ Interactive Control Deck
-
-The control interface provides direct manipulation of planetary parameters through:
-
-- 🎚️ Mix Sliders
-- 🎛️ Rotary Knobs
-- 🌫️ Atmosphere Layer Selector
-- ⭐ Star Type Selector
-- 🪐 Planet Configuration
-- 🌍 Preset Worlds
-- 🔄 Reset Controls
-
----
-
-## 🤖 AI Astrobiology Probe
-
-The project includes an AI-powered **Astrobiology module**.
-
-Users can submit the currently simulated planet for speculative scientific analysis.
-
-The AI generates information about:
-
-- 🧬 Possible alien life
-- 🌱 Ecosystem characteristics
-- 🧪 Potential biosignature gases
-- 👽 Speculative alien taxonomy
-- 🔬 Possible metabolism
-- 🌍 Environmental adaptations
-- 📡 SETI signal potential
-
-The AI service is implemented through a server-side API using **Google Gemini**.
-
-> ⚠️ The AI-generated life analysis is a **speculative educational simulation**, not evidence of actual extraterrestrial life.
-
----
-
-## 📡 SETI Radio
-
-The **SETI Radio** module provides a fictional scientific interface for exploring potential extraterrestrial communication scenarios.
-
-It is designed as an interactive museum feature rather than a real astronomical observation system.
-
----
-
-## 🛰️ Curator Missions
-
-The mission system provides guided scientific challenges where visitors can experiment with planetary parameters and attempt to achieve specific environmental conditions.
-
-This creates a **challenge → experiment → feedback → discovery** interaction loop.
-
----
-
-## 🏛️ Museum Discovery Gallery
-
-Users can save generated planets to the **Discovery Gallery**.
-
-This creates a shared museum-style collection of visitor-created worlds.
-
-### 🏆 Planet Certificate
-
-After completing an experiment, users can generate a **Planet Discovery Certificate** based on their simulated world and habitability result.
-
----
-
-## ♿ Accessibility
-
-Accessibility is integrated into the application interface.
-
-Supported features include:
-
-- 👁️ High Contrast Mode
-- 🔠 Large Text Mode
-- 🔊 Text-to-Speech / Read Aloud
-- 🌀 Reduced Motion
-- 🌐 Multilingual Interface
-- 🖱️ Mouse Interaction
-- 👆 Touch Interaction
-- ⌨️ Keyboard Interaction
-- 🔄 Easy Reset / Auto-reset behaviour
-
-The interface is designed around a **science-museum kiosk environment**, where visitors should be able to understand the interaction quickly without prior technical knowledge.
-
----
-
-## 🌗 Display Modes
-
-The interface supports two visual environments:
-
-### 🌑 Night Mode
-Designed as a deep-space environment with a dark science-fiction aesthetic.
-
-### ☀️ Day Mode
-Provides a brighter laboratory-style visual environment.
-
----
-
-## 🧩 Technology Stack
-
-### Frontend
-
-| Technology | Purpose |
+| A world with a runaway greenhouse | Missions |
 |---|---|
-| ⚛️ React 19 | UI development |
-| 📘 TypeScript | Type-safe development |
-| ⚡ Vite | Development & build tooling |
-| 🌌 Three.js | 3D graphics |
-| 🪐 React Three Fiber | React-based Three.js rendering |
-| 🎨 React Three Drei | 3D utilities |
-| 🧠 Zustand | Application state management |
-| 🎞️ Motion | UI animations |
-| 🧩 Lucide React | Interface icons |
-| 🎉 Canvas Confetti | Celebration effects |
-| 🎨 Tailwind CSS | Styling |
+| ![A red planet with a toxic atmosphere](docs/pyros.png) | ![Four missions, such as Red Dwarf Oasis](docs/missions.png) |
 
-### Backend
+## Try it
 
-| Technology | Purpose |
+Open the [live site](https://exoplanet-builder-603695200346.asia-southeast1.run.app/), touch the screen and skip the introduction. Choose **Pyros-9** to see a planet go wrong, then try to repair it. A large screen works best.
+
+## About
+
+The project was made for the course CSE 441, UI & UX Design. The idea is a museum kiosk: a visitor with no training should understand it in a few minutes, get an answer at once, and leave the screen ready for the next person.
+
+## Features
+
+| | |
 |---|---|
-| 🟢 Node.js | Server runtime |
-| 🚂 Express | API/server layer |
-| 🤖 Google Gemini API | AI Astrobiology analysis |
-| 🔐 dotenv | Environment configuration |
+| **3D planet** | The surface, clouds, air and rings are drawn from the numbers you choose. A flat picture is used if the browser has no WebGL |
+| **Controls** | Distance from the star, star type, pressure, mass, tilt, rings and five gases that always add up to 100% |
+| **Habitability score** | From 0 to 100, with the temperature, state of water, gravity and warnings |
+| **Six ready planets** | From an Earth twin to an airless desert |
+| **Four missions** | Goals such as "liquid water around a red dwarf" |
+| **Bio-probe** | Google Gemini writes a made-up report about possible life on your planet |
+| **SETI receiver** | A radio tuner made for play, not a real observation |
+| **Gallery and certificate** | Keep the planets you built and get a certificate with your score |
+| **Easy to use** | English, Spanish and Chinese, high contrast, large text, read aloud, and a reset when nobody is there |
 
----
+## How the score works
 
-## 🏗️ Architecture
+| Part | Weight | Best when |
+|---|---:|---|
+| Distance and temperature | 35% | The surface is near 15 °C |
+| Air to breathe | 30% | Oxygen pressure is 0.16 to 0.30 atm |
+| Pressure | 20% | 0.7 to 1.5 atm |
+| Gravity | 15% | Close to Earth |
 
-```text
-                    ┌──────────────────────┐
-                    │      User / Visitor  │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │   React UI Layer     │
-                    │  Components + Views  │
-                    └──────────┬───────────┘
-                               │
-              ┌────────────────┼────────────────┐
-              ▼                ▼                ▼
-       ┌─────────────┐ ┌─────────────┐ ┌──────────────┐
-       │ Planet Scene│ │ Control Deck│ │ Accessibility│
-       │ Three.js    │ │ Parameters  │ │ & Themes     │
-       └──────┬──────┘ └──────┬──────┘ └──────────────┘
-              │               │
-              └───────┬───────┘
-                      ▼
-             ┌──────────────────┐
-             │ Zustand Store    │
-             │ Application State│
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Habitability     │
-             │ Engine           │
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Habitability     │
-             │ Score & Analysis │
-             └──────────────────┘
+Gravity is mass divided by the square of the radius. The temperature comes from the star's light and distance, plus warming from CO₂, methane and water vapour. All of it is in [`HabitabilityEngine.ts`](src/lib/HabitabilityEngine.ts). It is a simple model for learning, not a research tool.
 
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Express Server   │
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Google Gemini AI │
-             │ Astrobiology     │
-             └──────────────────┘
+## Tech stack
+
+| Layer | Used |
+|---|---|
+| Front end | React 19, TypeScript, Vite, Tailwind CSS 4, Motion |
+| 3D | Three.js, React Three Fiber, Drei |
+| State | Zustand |
+| Back end | Node.js, Express 4. The Gemini key stays on the server |
+| Hosting | Google Cloud Run |
+
+## Project structure
+
+```
+.
+├── server.ts               # Express server and the Gemini request
+└── src/
+    ├── components/
+    │   ├── 3d/             # the planet, and the flat version
+    │   ├── overlays/       # missions, gallery, certificate, SETI, bio-probe
+    │   └── ui/             # knobs, sliders, score, header
+    ├── lib/                # score, surface drawing, missions, languages, sounds
+    └── store/              # the state of the exhibit
 ```
 
----
+## Run locally
 
-## 📁 Project Structure
-
-```text
-Exoplanet-Builder/
-│
-├── assets/
-│
-├── src/
-│   ├── components/
-│   │   ├── 3d/
-│   │   │   ├── PlanetScene.tsx
-│   │   │   └── FallbackPlanetCanvas.tsx
-│   │   │
-│   │   ├── overlays/
-│   │   │   ├── AttractLoop.tsx
-│   │   │   ├── OnboardingTutorial.tsx
-│   │   │   ├── AstrobiologyModal.tsx
-│   │   │   ├── SetiRadioModal.tsx
-│   │   │   ├── MissionsModal.tsx
-│   │   │   ├── MuseumGalleryModal.tsx
-│   │   │   └── PlanetCertificateModal.tsx
-│   │   │
-│   │   └── ui/
-│   │       ├── ControlDeck.tsx
-│   │       ├── HabitabilityGauge.tsx
-│   │       ├── RotaryKnob.tsx
-│   │       ├── MixSlider.tsx
-│   │       ├── TopHeader.tsx
-│   │       └── AtmosphereLayerSelector.tsx
-│   │
-│   ├── lib/
-│   │   ├── HabitabilityEngine.ts
-│   │   ├── planetTextureGenerator.ts
-│   │   ├── proceduralNoise.ts
-│   │   ├── presets.ts
-│   │   ├── missions.ts
-│   │   ├── i18n.ts
-│   │   └── soundFx.ts
-│   │
-│   ├── store/
-│   │   └── useExhibitStore.ts
-│   │
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── index.css
-│   └── types.ts
-│
-├── server.ts
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-├── .env.example
-└── README.md
-```
-
----
-
-## ⚙️ Getting Started
-
-### 1️⃣ Clone the repository
+You need Node.js 20 or newer.
 
 ```bash
 git clone https://github.com/mortaja-nijul/Exoplanet-Builder.git
 cd Exoplanet-Builder
-```
-
-### 2️⃣ Install dependencies
-
-```bash
 npm install
+cp .env.example .env        # put your GEMINI_API_KEY here
+npm run dev                 # http://localhost:3000
 ```
 
-### 3️⃣ Configure environment variables
+Everything except the bio-probe works without a key. `npm run lint` checks the types. For the finished version, run `npm run build`, then `NODE_ENV=production npm start`.
 
-Create a `.env` file:
+## Known limits
 
-```env
-GEMINI_API_KEY=your_gemini_api_key
-```
+- It is made for a large screen. On a shorter screen the score card can be cut off, and it is not made for phones.
+- The gallery is kept in memory, so refreshing the page empties it.
+- The bio-probe report is imagination, not evidence of life.
 
-The API key is required for the **AI Astrobiology Probe**.
+## Author
 
-### 4️⃣ Start development server
+**Khandokar Mortaja Nijul**, Computer Science and Engineering, Daffodil International University
 
-```bash
-npm run dev
-```
+[Portfolio](https://nijul.vercel.app) · [GitHub](https://github.com/mortaja-nijul) · [LinkedIn](https://www.linkedin.com/in/mortaja-nijul-9a5a9b1ba)
 
-The application will run on:
+## License
 
-```text
-http://localhost:3000
-```
-
----
-
-## 🏭 Production Build
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-Start the production server:
-
-```bash
-npm start
-```
-
----
-
-## 🔍 Type Checking
-
-Run TypeScript validation:
-
-```bash
-npm run lint
-```
-
----
-
-## 🎮 How to Use
-
-```text
-1. 🚀 Start the exhibit
-        ↓
-2. 📖 Complete / skip onboarding
-        ↓
-3. 🪐 Configure your planet
-        ↓
-4. 🌡️ Adjust atmosphere & planetary parameters
-        ↓
-5. 👁️ Observe the 3D planet
-        ↓
-6. 📊 Analyze habitability score
-        ↓
-7. 🤖 Explore Astrobiology / SETI
-        ↓
-8. 🛰️ Complete missions
-        ↓
-9. 🏆 Save your planet
-        ↓
-10. 🔄 Create another world
-```
-
----
-
-## 🎨 UI/UX Design Principles
-
-The project follows several core UI/UX principles:
-
-- 👁️ **Visual Hierarchy**
-- 🎯 **Direct Manipulation**
-- 🔄 **Immediate Feedback**
-- 🧭 **Clear Navigation**
-- 📊 **Progressive Information**
-- ♿ **Accessibility**
-- 📱 **Responsive Layout**
-- 🧩 **Component Consistency**
-- 🧑‍🚀 **User-Centered Interaction**
-- ⏱️ **Short Museum Interaction Cycle**
-
----
-
-## 🏛️ Museum Kiosk Design
-
-The application is designed around a **55-inch vertical touch kiosk** concept.
-
-### Target Layout
-
-```text
-┌───────────────────────────────────────┐
-│            TOP HEADER                 │
-├───────────────────┬───────────────────┤
-│                   │                   │
-│                   │    HABITABILITY   │
-│    3D PLANET      │      GAUGE        │
-│     VIEWPORT      │                   │
-│                   │    CONTROL DECK   │
-│                   │                   │
-│                   │   PARAMETERS      │
-├───────────────────┴───────────────────┤
-│          MUSEUM STATUS BAR            │
-└───────────────────────────────────────┘
-```
-
-The interface also considers a **1920×1080 landscape touch-table** layout.
-
----
-
-## 📊 Habitability Classification
-
-The simulation categorizes planets according to their calculated conditions.
-
-Examples include:
-
-```text
-🌍 Class M Standard Earth Twin
-🌴 Class M Tropical Terran
-🧊 Class L Glacial Sub-Habitable
-🏜️ Class H Arid Desert World
-🌫️ Class K Acid-Greenhouse World
-🪨 Class D Airless Barren Rock
-🔥 Class Y Super-Greenhouse Hellscape
-❄️ Class P Cryogenic Iceball
-🌌 Class X Uninhabitable Extremity
-```
-
----
-
-## 🔐 Environment Variables
-
-| Variable | Required | Description |
-|---|:---:|---|
-| `GEMINI_API_KEY` | ✅ | Google Gemini API key for Astrobiology analysis |
-
-> 🔒 Never commit your real API key to GitHub.
-
----
-
-## 🚀 Live Demo
-
-### 🌐 Try the Application
-
-**[🪐 Launch Exoplanet Builder](https://exoplanet-builder-603695200346.asia-southeast1.run.app/)**
-
-Explore the interface, create your own planetary system, adjust atmospheric conditions, and discover whether your world can become habitable.
-
----
-
-## 👨‍💻 Project Information
-
-**Project:** Exoplanet Builder  
-**Topic:** Atmospheric Habitability 3D UI  
-**Category:** AR-VR Universe & Exploration  
-**Course:** CSE 441 — UI & UX Design  
-**Student ID:** 1250  
-**Student:** Khandokar Mortaja Nijul  
-**Institution:** Daffodil International University  
-**Year:** 2026
-
----
-
-## 📜 License
-
-This project is released under the **Apache License 2.0**.
-
----
-
-## ⭐ Support
-
-If you find this project interesting:
-
-```text
-⭐ Star the repository
-🍴 Fork the project
-🐛 Report issues
-💡 Suggest improvements
-🚀 Share the experience
-```
-
----
-
-<p align="center">
-
-### 🪐 Build Worlds. Explore Habitability. Discover the Unknown. 🌌
-
-**Made for an interactive Science Museum experience.**
-
-</p>
+[Apache License 2.0](LICENSE)
