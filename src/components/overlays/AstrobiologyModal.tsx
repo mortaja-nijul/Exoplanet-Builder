@@ -62,7 +62,7 @@ export const AstrobiologyModal: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto bg-[#060B18]/80 backdrop-blur-md animate-fade-in select-none">
       <div className="relative w-full max-w-4xl max-h-[90vh] bg-[#0C1426]/95 border-2 border-[#2563EB]/50 rounded-3xl p-6 sm:p-8 flex flex-col shadow-[0_0_60px_rgba(37,99,235,0.3)] overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10 shrink-0">
@@ -71,10 +71,10 @@ export const AstrobiologyModal: React.FC = () => {
               <Dna className="w-6 h-6 animate-pulse" />
             </div>
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-white flex items-center gap-2">
                 Bio-Probe Scanner
               </h2>
-              <p className="text-xs text-[#94A3B8] font-mono">
+              <p className="text-xs text-[#94A3B8]">
                 Exoplanet Biosignature & Speculative Alien Taxonomy
               </p>
             </div>
@@ -98,10 +98,10 @@ export const AstrobiologyModal: React.FC = () => {
                 <Cpu className="w-10 h-10 text-[#22D3EE]" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-lg font-bold uppercase tracking-wider text-white">
+                <h3 className="text-lg font-bold text-white">
                   Scanning Atmospheric Biosignatures...
                 </h3>
-                <p className="text-xs text-[#94A3B8] max-w-md mx-auto font-mono">
+                <p className="text-xs text-[#94A3B8] max-w-md mx-auto">
                   Analyzing atmospheric gas balances, UV radiance, surface pressure, and potential metabolic pathways.
                 </p>
               </div>
@@ -112,7 +112,7 @@ export const AstrobiologyModal: React.FC = () => {
               <p className="text-sm text-red-200">{errorMsg}</p>
               <button
                 onClick={fetchAstrobiologyReport}
-                className="px-6 py-2.5 rounded-xl bg-red-500/20 border border-red-500/50 text-white font-bold text-xs uppercase tracking-wider hover:bg-red-500/30 transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-red-500/20 border border-red-500/50 text-white font-bold text-xs hover:bg-red-500/30 transition-all cursor-pointer"
               >
                 Retry Scanner
               </button>
@@ -134,17 +134,17 @@ export const AstrobiologyModal: React.FC = () => {
                     <AlertCircle className="w-8 h-8 shrink-0 text-amber-400" />
                   )}
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest opacity-80">
+                    <span className="text-xs font-bold opacity-80">
                       Biosignature Verdict
                     </span>
-                    <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-white">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
                       {report.lifeType}
                     </h3>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 self-end md:self-auto">
-                  <div className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-mono text-white flex items-center gap-1.5">
+                  <div className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white flex items-center gap-1.5">
                     <Radio className="w-4 h-4 text-[#22D3EE]" />
                     <span>SETI: {report.setiSignalPotential}</span>
                   </div>
@@ -153,7 +153,7 @@ export const AstrobiologyModal: React.FC = () => {
 
               {/* Ecosystem Overview */}
               <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#94A3B8] flex items-center gap-2">
+                <h4 className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
                   <Compass className="w-4 h-4 text-[#2563EB]" />
                   Ecosystem & Survival Mechanics
                 </h4>
@@ -164,7 +164,7 @@ export const AstrobiologyModal: React.FC = () => {
 
               {/* Biosignature Gas Fingerprints */}
               <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#94A3B8] flex items-center gap-2">
+                <h4 className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
                   <Zap className="w-4 h-4 text-[#22D3EE]" />
                   Detected Biogenic Atmospheric Fingerprints
                 </h4>
@@ -172,7 +172,7 @@ export const AstrobiologyModal: React.FC = () => {
                   {report.biosignatureGases.map((gas, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1.5 rounded-xl bg-[#22D3EE]/15 border border-[#22D3EE]/30 text-[#22D3EE] text-xs font-mono font-bold"
+                      className="px-3 py-1.5 rounded-xl bg-[#22D3EE]/15 border border-[#22D3EE]/30 text-[#22D3EE] text-xs font-bold"
                     >
                       {gas}
                     </span>
@@ -182,7 +182,7 @@ export const AstrobiologyModal: React.FC = () => {
 
               {/* Speculative Alien Taxonomy Cards */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#94A3B8] flex items-center gap-2">
+                <h4 className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
                   <Bug className="w-4 h-4 text-[#FBBF24]" />
                   Speculative Extraterrestrial Taxonomy ({report.alienTaxonomy.length} Species)
                 </h4>
@@ -198,12 +198,12 @@ export const AstrobiologyModal: React.FC = () => {
                           <Sparkles className="w-4 h-4 text-[#34D399]" />
                           {spec.speciesName}
                         </h5>
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-lg bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#2563EB]">
+                        <span className="text-[10px] px-2 py-0.5 rounded-lg bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#2563EB]">
                           Class {idx + 1}
                         </span>
                       </div>
 
-                      <div className="space-y-1.5 text-xs text-[#94A3B8] font-mono">
+                      <div className="space-y-1.5 text-xs text-[#94A3B8]">
                         <div>
                           <strong className="text-white font-sans">Habitat:</strong> {spec.habitat}
                         </div>
@@ -227,7 +227,7 @@ export const AstrobiologyModal: React.FC = () => {
           <button
             onClick={fetchAstrobiologyReport}
             disabled={loading}
-            className="px-5 py-3 rounded-2xl bg-white/5 border border-white/15 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-5 py-3 rounded-2xl bg-white/5 border border-white/15 text-white font-bold text-xs hover:bg-white/10 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             <span>Rescan Planetary Spectrum</span>
@@ -235,7 +235,7 @@ export const AstrobiologyModal: React.FC = () => {
 
           <button
             onClick={() => setAppMode('ACTIVE')}
-            className="px-6 py-3 rounded-2xl bg-[#34D399] text-black font-bold text-xs uppercase tracking-widest hover:scale-[0.98] transition-transform cursor-pointer shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+            className="px-6 py-3 rounded-2xl bg-[#34D399] text-black font-bold text-xs hover:scale-[0.98] transition-transform cursor-pointer shadow-[0_0_20px_rgba(52,211,153,0.3)]"
           >
             Return to Deck
           </button>

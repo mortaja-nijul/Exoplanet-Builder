@@ -49,7 +49,7 @@ export default function App() {
 
   return (
     <div
-      className={`w-screen h-screen overflow-hidden flex flex-col bg-[var(--void-950)] text-[var(--text-primary)] relative select-none transition-colors duration-300 ${
+      className={`w-screen h-[100dvh] overflow-hidden flex flex-col bg-[var(--void-950)] text-[var(--text-primary)] relative select-none transition-colors duration-300 ${
         themeMode === 'DAY' ? 'day-mode' : 'night-mode'
       } ${highContrast ? 'high-contrast' : ''} ${
         largeTextMode ? 'large-text-mode' : ''
@@ -59,7 +59,7 @@ export default function App() {
       <TopHeader />
 
       {/* Main Exhibit Stage Layout */}
-      <main className="flex-1 w-full h-full relative overflow-hidden flex flex-col lg:flex-row">
+      <main className="flex-1 min-h-0 w-full relative overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
         {/*
           =========================================================
           55" VERTICAL KIOSK (Portrait Branch) & TOUCH TABLE (Landscape Branch)
@@ -69,7 +69,7 @@ export default function App() {
         */}
 
         {/* 3D Planet WebGL Stage Area */}
-        <div className="w-full lg:w-[46%] h-[45vh] lg:h-full relative flex items-center justify-center p-2">
+        <div className="w-full lg:w-[46%] h-[42vh] sm:h-[48vh] lg:h-full shrink-0 relative flex items-center justify-center p-2">
           <PlanetScene />
           <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-[#94A3B8] bg-black/30 backdrop-blur px-3 py-1 rounded-full border border-white/10">
             {t.dragHint}
@@ -77,7 +77,7 @@ export default function App() {
         </div>
 
         {/* Control & Telemetry Panel (Reach Zone) */}
-        <div className="w-full lg:w-[54%] h-[55vh] lg:h-full overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 z-20">
+        <div className="w-full lg:w-[54%] lg:h-full lg:overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 z-20">
           {/* Habitability Gauge & Telemetry */}
           <HabitabilityGauge />
 
