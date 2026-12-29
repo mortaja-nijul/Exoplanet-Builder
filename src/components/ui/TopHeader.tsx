@@ -1,15 +1,73 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * EXOPLANET BUILDER - Top Kiosk Header Bar
- * Museum Rule: Unmissable persistent Reset button, ADA accessibility toolbar, Language selector.
+ * EXOPLANET BUILDER - Top header bar
+ * Keeps the two actions people need most (Gallery, Reset) in view and groups
+ * theme, language and accessibility options in one Settings menu.
  */
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useExhibitStore } from '../../store/useExhibitStore';
 import { getTranslation } from '../../lib/i18n';
 import { Language } from '../../types';
-import { RotateCcw, Volume2, VolumeX, Eye, Type, Globe, Sparkles, Sun, Moon } from 'lucide-react';
+import {
+  RotateCcw,
+  Volume2,
+  Eye,
+  Type,
+  Images,
+  Sun,
+  Moon,
+  Settings2,
+  Check,
+  Orbit,
+} from 'lucide-react';
+
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: 'EN', label: 'English' },
+  { code: 'ES', label: 'Español' },
+  { code: 'ZH', label: '中文' },
+];
+
+const ToggleRow: React.FC<{
+  icon: React.ReactNode;
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}> = ({ icon, label, active, onClick }) => (
+  <button
+    role="menuitemcheckbox"
+    aria-checked={active}
+    onClick={onClick}
+    className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-[#E2E8F0] hover:bg-white/5 transition-colors cursor-pointer"
+  >
+    <span className="flex items-center gap-2.5">
+      <span className="text-[#94A3B8]">{icon}</span>
+      {label}
+    </span>
+    <span
+      className={`relative w-9 h-5 rounded-full transition-colors ${
+        active ? 'bg-[#22D3EE]' : 'bg-white/15'
+      }`}
+    >
+      <span
+        className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${
+          active ? 'left-[18px]' : 'left-0.5'
+        }`}
+      />
+    </span>
+  </button>
+);
+
+const SectionLabel: React.FC<{ children: React.ReactNode; divider?: boolean }> = ({ children, divider }) => (
+  <div
+    className={`px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] ${
+      divider ? 'border-t border-white/[0.08] mt-1' : ''
+    }`}
+  >
+    {children}
+  </div>
+);
 
 export const TopHeader: React.FC = () => {
   const {
@@ -25,136 +83,141 @@ export const TopHeader: React.FC = () => {
     ttsEnabled,
     toggleTTS,
     setAppMode,
+    savedGallery,
   } = useExhibitStore();
 
   const t = getTranslation(language);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close the settings menu on outside click or Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointer = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('pointerdown', onPointer);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="w-full h-20 px-4 sm:px-8 flex items-center justify-between border-b border-white/10 bg-white/5 backdrop-blur-md z-50 shrink-0 select-none">
-      {/* Brand Title */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="w-10 h-10 bg-[#5B3CFF] rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(91,60,255,0.4)] text-white">
-          <Sparkles className="w-5 h-5" />
+    <header className="w-full h-16 px-4 sm:px-6 flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#060B18]/70 backdrop-blur-md z-50 shrink-0">
+      {/* Brand */}
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#22D3EE] flex items-center justify-center text-white shadow-[0_0_18px_rgba(34,211,238,0.35)] shrink-0">
+          <Orbit className="w-5 h-5" />
         </div>
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tighter uppercase font-display text-white">
-            {t.appTitle}
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-bold font-display text-white leading-tight truncate">
+            Exoplanet Builder
           </h1>
-          <div className="text-[10px] font-mono text-[#9BA3B4] uppercase tracking-widest hidden sm:block">
-            {t.wingSubtitle}
-          </div>
+          <div className="text-[11px] text-[#94A3B8] hidden md:block truncate">{t.attractSub}</div>
         </div>
       </div>
 
-      {/* Center Accessibility, Theme & Language Controls */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* Day / Night Theme Mode Switch Button */}
+      {/* Actions */}
+      <div className="flex items-center gap-2 shrink-0">
         <button
-          onClick={toggleThemeMode}
-          className={`h-11 px-3.5 sm:px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 border transition-all cursor-pointer shadow-md ${
-            themeMode === 'DAY'
-              ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.4)]'
-              : 'bg-[#1E1B4B] text-amber-300 border-[#4338CA]/60 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
-          }`}
-          title={themeMode === 'DAY' ? t.nightMode : t.dayMode}
-          aria-label={themeMode === 'DAY' ? t.nightMode : t.dayMode}
+          onClick={() => setAppMode('GALLERY')}
+          className="h-10 px-3 sm:px-4 rounded-xl bg-white/5 border border-white/10 text-[#E2E8F0] hover:bg-white/10 text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer"
+          aria-label={t.viewGallery}
         >
-          {themeMode === 'DAY' ? (
-            <>
-              <Sun className="w-4.5 h-4.5 text-amber-950 animate-spin-slow" />
-              <span className="font-display font-extrabold">{t.dayMode}</span>
-            </>
-          ) : (
-            <>
-              <Moon className="w-4.5 h-4.5 text-amber-300" />
-              <span className="font-display font-extrabold">{t.nightMode}</span>
-            </>
+          <Images className="w-4 h-4 text-[#22D3EE]" />
+          <span className="hidden md:inline">{t.viewGallery}</span>
+          {savedGallery.length > 0 && (
+            <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#22D3EE]/15 text-[#22D3EE] text-[11px] font-semibold flex items-center justify-center tabular-nums">
+              {savedGallery.length}
+            </span>
           )}
         </button>
 
-        {/* Language Selector (EN, ES, ZH) */}
-        <div className="flex bg-white/5 rounded-full p-1 border border-white/10">
-          {(['EN', 'ES', 'ZH'] as Language[]).map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setLanguage(lang)}
-              className={`px-3 sm:px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                language === lang
-                  ? 'bg-white/10 text-white shadow-[0_0_10px_rgba(255,255,255,0.2)]'
-                  : 'text-[#9BA3B4] opacity-50 hover:opacity-100 hover:text-white'
-              }`}
+        {/* Settings menu */}
+        <div className="relative" ref={menuRef}>
+          <button
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-label={t.settings}
+            className={`h-10 px-3 sm:px-4 rounded-xl border text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer ${
+              menuOpen
+                ? 'bg-[#22D3EE]/10 border-[#22D3EE]/50 text-white'
+                : 'bg-white/5 border-white/10 text-[#E2E8F0] hover:bg-white/10'
+            }`}
+          >
+            <Settings2 className="w-4 h-4" />
+            <span className="hidden md:inline">{t.settings}</span>
+          </button>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              className="absolute right-0 top-12 w-72 p-2 rounded-2xl bg-[#0F1930] border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] animate-fade-up z-[60]"
             >
-              {lang}
-            </button>
-          ))}
+              <SectionLabel>{t.appearance}</SectionLabel>
+              <div className="grid grid-cols-2 gap-1.5 px-1 pb-2">
+                {(['NIGHT', 'DAY'] as const).map((mode) => {
+                  const active = themeMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      role="menuitemradio"
+                      aria-checked={active}
+                      onClick={() => !active && toggleThemeMode()}
+                      className={`h-10 rounded-lg text-sm flex items-center justify-center gap-2 border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#22D3EE]/10 border-[#22D3EE]/50 text-white'
+                          : 'border-white/10 text-[#94A3B8] hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      {mode === 'NIGHT' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                      {mode === 'NIGHT' ? t.nightMode : t.dayMode}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <SectionLabel>{t.language}</SectionLabel>
+              <div className="px-1 pb-2 flex flex-col">
+                {LANGUAGES.map(({ code, label }) => (
+                  <button
+                    key={code}
+                    role="menuitemradio"
+                    aria-checked={language === code}
+                    onClick={() => setLanguage(code)}
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-[#E2E8F0] hover:bg-white/5 transition-colors cursor-pointer"
+                  >
+                    {label}
+                    {language === code && <Check className="w-4 h-4 text-[#22D3EE]" />}
+                  </button>
+                ))}
+              </div>
+
+              <SectionLabel divider>{t.accessibility}</SectionLabel>
+              <div className="px-1 pb-1">
+                <ToggleRow icon={<Eye className="w-4 h-4" />} label={t.highContrast} active={highContrast} onClick={toggleHighContrast} />
+                <ToggleRow icon={<Type className="w-4 h-4" />} label={t.largeText} active={largeTextMode} onClick={toggleLargeText} />
+                <ToggleRow icon={<Volume2 className="w-4 h-4" />} label={t.readAloud} active={ttsEnabled} onClick={toggleTTS} />
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* High Contrast Mode Toggle */}
         <button
-          onClick={toggleHighContrast}
-          className={`h-10 px-3 sm:px-4 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 border transition-all cursor-pointer ${
-            highContrast
-              ? 'bg-[#00E5C7] text-black border-[#00E5C7]'
-              : 'bg-white/5 border-white/10 text-[#9BA3B4] hover:text-white hover:bg-white/10'
-          }`}
-          title={t.highContrast}
-          aria-label={t.highContrast}
+          onClick={resetExhibit}
+          className="h-10 px-3 sm:px-4 flex items-center gap-2 rounded-xl border border-[#F87171]/35 bg-[#F87171]/10 text-[#FCA5A5] text-sm font-medium hover:bg-[#F87171]/20 transition-colors cursor-pointer"
+          aria-label={t.reset}
         >
-          <Eye className="w-4 h-4" />
-          <span className="hidden lg:inline">{t.highContrast}</span>
-        </button>
-
-        {/* Large Text Mode Toggle */}
-        <button
-          onClick={toggleLargeText}
-          className={`h-10 px-3 sm:px-4 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 border transition-all cursor-pointer ${
-            largeTextMode
-              ? 'bg-[#5B3CFF] text-white border-[#5B3CFF]'
-              : 'bg-white/5 border-white/10 text-[#9BA3B4] hover:text-white hover:bg-white/10'
-          }`}
-          title={t.largeText}
-          aria-label={t.largeText}
-        >
-          <Type className="w-4 h-4" />
-          <span className="hidden lg:inline">{t.largeText}</span>
-        </button>
-
-        {/* Read Aloud / TTS Toggle */}
-        <button
-          onClick={toggleTTS}
-          className={`h-10 px-3 sm:px-4 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 border transition-all cursor-pointer ${
-            ttsEnabled
-              ? 'bg-[#37F2A0] text-black border-[#37F2A0]'
-              : 'bg-white/5 border-white/10 text-[#9BA3B4] hover:text-white hover:bg-white/10'
-          }`}
-          title={t.readAloud}
-          aria-label={t.readAloud}
-        >
-          {ttsEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          <span className="hidden lg:inline">{t.readAloud}</span>
-        </button>
-
-        {/* Discovery Gallery Button */}
-        <button
-          onClick={() => setAppMode('GALLERY')}
-          className="h-10 px-3 sm:px-4 rounded-full bg-white/5 border border-white/10 text-[#9BA3B4] hover:text-white hover:bg-white/10 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer"
-          title={t.viewGallery}
-        >
-          <Globe className="w-4 h-4 text-[#00E5C7]" />
-          <span className="hidden xl:inline">{t.viewGallery}</span>
+          <RotateCcw className="w-4 h-4" />
+          <span className="hidden sm:inline">{t.reset}</span>
         </button>
       </div>
-
-      {/* Persistent UNMISSABLE Instant Reset Button */}
-      <button
-        onClick={resetExhibit}
-        className="h-12 px-4 sm:px-6 flex items-center gap-2 bg-[#FF4D4D]/20 border border-[#FF4D4D]/40 rounded-full text-[#FF4D4D] font-bold uppercase text-xs sm:text-sm hover:bg-[#FF4D4D]/30 transition-colors shadow-[0_0_15px_rgba(255,77,77,0.2)] cursor-pointer shrink-0"
-        title={t.reset}
-      >
-        <RotateCcw className="w-4.5 h-4.5" />
-        <span className="hidden sm:inline">{t.reset}</span>
-      </button>
     </header>
   );
 };
-

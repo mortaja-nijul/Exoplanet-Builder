@@ -42,9 +42,9 @@ export const InactivityPrompt: React.FC = () => {
   return (
     <div
       onClick={touchActivity}
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-2xl p-4 sm:p-5 flex items-center gap-4 border-2 border-[#FF9C3E] shadow-[0_0_30px_rgba(255,156,62,0.4)] animate-bounce cursor-pointer max-w-md"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-2xl p-4 sm:p-5 flex items-center gap-4 border-2 border-[#FBBF24] shadow-[0_0_30px_rgba(255,156,62,0.4)] animate-bounce cursor-pointer max-w-md"
     >
-      <div className="p-3 rounded-xl bg-[#FF9C3E]/20 text-[#FF9C3E]">
+      <div className="p-3 rounded-xl bg-[#FBBF24]/20 text-[#FBBF24]">
         <HelpCircle className="w-6 h-6" />
       </div>
 
@@ -52,10 +52,10 @@ export const InactivityPrompt: React.FC = () => {
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
           {t.stillThere} ({secondsRemaining}s)
         </h4>
-        <p className="text-xs text-[#9BA3B4]">{t.inactivityNotice}</p>
+        <p className="text-xs text-[#94A3B8]">{t.inactivityNotice}</p>
       </div>
 
-      <button className="px-3 py-1.5 rounded-lg bg-[#FF9C3E] text-black font-bold text-xs shrink-0">
+      <button className="px-3 py-1.5 rounded-lg bg-[#FBBF24] text-black font-bold text-xs shrink-0">
         Keep Building
       </button>
     </div>

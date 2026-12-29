@@ -32,11 +32,11 @@ export const SetiRadioModal: React.FC = () => {
     let phase = 0;
 
     const renderOscilloscope = () => {
-      ctx.fillStyle = 'rgba(5, 6, 10, 0.25)';
+      ctx.fillStyle = 'rgba(6, 11, 24, 0.25)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Draw grid lines
-      ctx.strokeStyle = 'rgba(0, 229, 199, 0.08)';
+      ctx.strokeStyle = 'rgba(34,211,238, 0.08)';
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 40) {
         ctx.beginPath();
@@ -54,7 +54,7 @@ export const SetiRadioModal: React.FC = () => {
       // Draw Waveform
       ctx.beginPath();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = currentSignalStrength > 0.6 ? '#37F2A0' : currentSignalStrength > 0.2 ? '#00E5C7' : '#5B3CFF';
+      ctx.strokeStyle = currentSignalStrength > 0.6 ? '#34D399' : currentSignalStrength > 0.2 ? '#22D3EE' : '#2563EB';
 
       const sliceWidth = canvas.width / 100;
       let x = 0;
@@ -100,19 +100,19 @@ export const SetiRadioModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fade-in select-none">
-      <div className="relative w-full max-w-3xl bg-[#0B0E17]/95 border-2 border-[#00E5C7]/50 rounded-3xl p-6 sm:p-8 flex flex-col shadow-[0_0_60px_rgba(0,229,199,0.3)] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto bg-[#060B18]/80 backdrop-blur-md animate-fade-in select-none">
+      <div className="relative w-full max-w-3xl bg-[#0C1426]/95 border-2 border-[#22D3EE]/50 rounded-3xl p-6 sm:p-8 flex flex-col shadow-[0_0_60px_rgba(34,211,238,0.3)] overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-[#00E5C7]/20 border border-[#00E5C7]/40 text-[#00E5C7]">
+            <div className="p-3 rounded-2xl bg-[#22D3EE]/20 border border-[#22D3EE]/40 text-[#22D3EE]">
               <Radio className="w-6 h-6 animate-pulse" />
             </div>
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-white flex items-center gap-2">
                 SETI Interstellar Radio Receiver
               </h2>
-              <p className="text-xs text-[#9BA3B4] font-mono">
+              <p className="text-xs text-[#94A3B8]">
                 1.420 GHz Hydrogen & Water Hole Band Spectral Tuner
               </p>
             </div>
@@ -129,16 +129,16 @@ export const SetiRadioModal: React.FC = () => {
         {/* Content Body */}
         <div className="py-6 space-y-6 flex-1 overflow-y-auto">
           {/* Spectral Oscilloscope Canvas */}
-          <div className="relative w-full h-48 bg-[#05060A] rounded-2xl border border-white/15 overflow-hidden flex items-center justify-center">
+          <div className="relative w-full h-48 bg-[#060B18] rounded-2xl border border-white/15 overflow-hidden flex items-center justify-center">
             <canvas ref={canvasRef} width={600} height={192} className="w-full h-full object-cover" />
 
-            <div className="absolute top-3 left-3 px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[10px] font-mono text-[#00E5C7] flex items-center gap-2">
+            <div className="absolute top-3 left-3 px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[10px] text-[#22D3EE] flex items-center gap-2">
               <Activity className="w-3.5 h-3.5 animate-pulse" />
               <span>RF FREQ: {frequencyMhz.toFixed(1)} MHz</span>
             </div>
 
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[10px] font-mono text-white flex items-center gap-2">
-              <span className={currentSignalStrength > 0.5 ? 'text-[#37F2A0]' : 'text-[#9BA3B4]'}>
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[10px] text-white flex items-center gap-2">
+              <span className={currentSignalStrength > 0.5 ? 'text-[#34D399]' : 'text-[#94A3B8]'}>
                 SIG: {(currentSignalStrength * 100).toFixed(0)}%
               </span>
             </div>
@@ -147,11 +147,11 @@ export const SetiRadioModal: React.FC = () => {
           {/* Tuner Slider Control */}
           <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-4">
             <div className="flex justify-between items-center">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#9BA3B4] flex items-center gap-2">
-                <Disc className="w-4 h-4 text-[#00E5C7]" />
+              <label className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
+                <Disc className="w-4 h-4 text-[#22D3EE]" />
                 Frequency Tuner Dial (MHz)
               </label>
-              <span className="text-[#00E5C7] font-mono text-lg font-bold">
+              <span className="text-[#22D3EE] text-lg font-bold">
                 {frequencyMhz.toFixed(1)} MHz
               </span>
             </div>
@@ -163,14 +163,14 @@ export const SetiRadioModal: React.FC = () => {
               step={0.5}
               value={frequencyMhz}
               onChange={(e) => handleTuneChange(parseFloat(e.target.value))}
-              className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#00E5C7]"
+              className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#22D3EE]"
             />
 
-            <div className="flex justify-between text-[10px] font-mono text-[#9BA3B4]">
+            <div className="flex justify-between text-[10px] text-[#94A3B8]">
               <span>1000 MHz</span>
               <button
                 onClick={() => handleTuneChange(1420.4)}
-                className="px-2 py-0.5 rounded bg-[#00E5C7]/20 border border-[#00E5C7]/40 text-[#00E5C7] font-bold hover:bg-[#00E5C7]/30 transition-all cursor-pointer"
+                className="px-2 py-0.5 rounded bg-[#22D3EE]/20 border border-[#22D3EE]/40 text-[#22D3EE] font-bold hover:bg-[#22D3EE]/30 transition-all cursor-pointer"
               >
                 1420.4 MHz (Water Hole)
               </button>
@@ -180,23 +180,23 @@ export const SetiRadioModal: React.FC = () => {
 
           {/* Signal Interpretation Report */}
           <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#9BA3B4] flex items-center gap-2">
-              <Wifi className="w-4 h-4 text-[#5B3CFF]" />
+            <h4 className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
+              <Wifi className="w-4 h-4 text-[#2563EB]" />
               Telemetry Signal Analysis
             </h4>
 
             {isTargetFreq ? (
-              <div className="space-y-2 text-sm text-[#F4F6FB]">
-                <div className="flex items-center gap-2 text-[#37F2A0] font-bold">
+              <div className="space-y-2 text-sm text-[#E2E8F0]">
+                <div className="flex items-center gap-2 text-[#34D399] font-bold">
                   <Sparkles className="w-4 h-4" />
                   <span>Narrow-band Coherent Carrier Spike Detected at {frequencyMhz} MHz!</span>
                 </div>
-                <p className="text-xs text-[#9BA3B4] leading-relaxed">
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
                   Atmospheric transparency at {params.atmospherePressureAtm} atm enables low-loss electromagnetic transmission. Candidate radio telemetry pulses exhibit non-random mathematical harmonic modulation.
                 </p>
               </div>
             ) : (
-              <p className="text-xs text-[#9BA3B4] leading-relaxed">
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
                 Background cosmic microwave noise detected. Tune the frequency dial near 1420.4 MHz (the neutral hydrogen frequency) to lock onto coherent interstellar broadcasts.
               </p>
             )}
@@ -207,9 +207,9 @@ export const SetiRadioModal: React.FC = () => {
         <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4 shrink-0">
           <button
             onClick={toggleRadioAudio}
-            className={`px-5 py-3 rounded-2xl border font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-5 py-3 rounded-2xl border font-bold text-xs flex items-center gap-2 transition-all cursor-pointer ${
               isPlaying
-                ? 'bg-[#00E5C7] text-black border-[#00E5C7] shadow-[0_0_15px_rgba(0,229,199,0.4)]'
+                ? 'bg-[#22D3EE] text-black border-[#22D3EE] shadow-[0_0_15px_rgba(34,211,238,0.4)]'
                 : 'bg-white/5 border-white/15 text-white hover:bg-white/10'
             }`}
           >
@@ -219,7 +219,7 @@ export const SetiRadioModal: React.FC = () => {
 
           <button
             onClick={() => setAppMode('ACTIVE')}
-            className="px-6 py-3 rounded-2xl bg-[#5B3CFF] text-white font-bold text-xs uppercase tracking-widest hover:scale-[0.98] transition-transform cursor-pointer shadow-[0_0_20px_rgba(91,60,255,0.3)]"
+            className="px-6 py-3 rounded-2xl bg-[#2563EB] text-white font-bold text-xs hover:scale-[0.98] transition-transform cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]"
           >
             Return to Deck
           </button>

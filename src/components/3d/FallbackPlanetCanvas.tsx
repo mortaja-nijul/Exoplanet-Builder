@@ -40,7 +40,7 @@ export const FallbackPlanetCanvas: React.FC<FallbackPlanetProps> = ({
       ctx.clearRect(0, 0, width, height);
 
       // 1. Starfield background
-      ctx.fillStyle = '#05060A';
+      ctx.fillStyle = '#060B18';
       ctx.fillRect(0, 0, width, height);
 
       // 2. Atmospheric Glow
@@ -184,7 +184,7 @@ export const FallbackPlanetCanvas: React.FC<FallbackPlanetProps> = ({
         ref={canvasRef}
         width={800}
         height={800}
-        className="w-full h-full max-w-[700px] max-h-[700px] object-contain drop-shadow-[0_0_30px_rgba(0,229,199,0.2)]"
+        className="w-full h-full max-w-[700px] max-h-[700px] object-contain drop-shadow-[0_0_30px_rgba(34,211,238,0.2)]"
       />
     </div>
   );

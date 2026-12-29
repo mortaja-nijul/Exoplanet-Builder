@@ -5,6 +5,7 @@
  */
 
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import {
   AppMode,
   ExoplanetParams,
@@ -75,7 +76,9 @@ const DEFAULT_PARAMS: ExoplanetParams = {
   planetName: 'ExoWorld Alpha',
 };
 
-export const useExhibitStore = create<ExhibitStore>((set, get) => ({
+export const useExhibitStore = create<ExhibitStore>()(
+  persist(
+  (set, get) => ({
   appMode: 'IDLE',
   themeMode: 'NIGHT',
   params: DEFAULT_PARAMS,
@@ -252,4 +255,21 @@ export const useExhibitStore = create<ExhibitStore>((set, get) => ({
 
     set({ savedGallery: [newEntry, ...savedGallery].slice(0, 12) });
   },
-}));
+}),
+    {
+      name: 'exoplanet-builder',
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      // Keep the visitor's gallery and settings between visits, not the live session
+      partialize: (state) => ({
+        savedGallery: state.savedGallery,
+        themeMode: state.themeMode,
+        language: state.language,
+        highContrast: state.highContrast,
+        largeTextMode: state.largeTextMode,
+        ttsEnabled: state.ttsEnabled,
+        reducedMotion: state.reducedMotion,
+      }),
+    }
+  )
+);

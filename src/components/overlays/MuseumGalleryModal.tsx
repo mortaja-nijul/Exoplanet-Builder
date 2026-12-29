@@ -14,17 +14,17 @@ export const MuseumGalleryModal: React.FC = () => {
   const t = getTranslation(language);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="glass-panel w-full max-w-4xl rounded-3xl p-6 sm:p-8 flex flex-col gap-6 border border-[#00E5C7]/30 shadow-[0_0_50px_rgba(0,229,199,0.2)] relative my-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto bg-[#060B18]/80 backdrop-blur-md overflow-y-auto">
+      <div className="glass-panel w-full max-w-4xl rounded-3xl p-6 sm:p-8 flex flex-col gap-6 border border-[#22D3EE]/30 shadow-[0_0_50px_rgba(34,211,238,0.2)] relative my-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-[#00E5C7]/15 text-[#00E5C7]">
+            <div className="p-3 rounded-2xl bg-[#22D3EE]/15 text-[#22D3EE]">
               <Globe className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-2xl font-display font-black text-white">{t.viewGallery}</h2>
-              <p className="text-xs text-[#9BA3B4]">Recent habitable worlds discovered by visitors</p>
+              <h2 className="text-2xl font-display font-bold text-white">{t.viewGallery}</h2>
+              <p className="text-xs text-[#94A3B8]">Recent habitable worlds discovered by visitors</p>
             </div>
           </div>
 
@@ -40,10 +40,10 @@ export const MuseumGalleryModal: React.FC = () => {
         {/* Saved Gallery List or Empty State */}
         {savedGallery.length === 0 ? (
           <div className="flex flex-col items-center text-center py-12 gap-3">
-            <Sparkles className="w-12 h-12 text-[#9BA3B4]/50" />
+            <Sparkles className="w-12 h-12 text-[#94A3B8]/50" />
             <h3 className="text-lg font-bold text-white">No Discovery Cards Saved Yet</h3>
-            <p className="text-sm text-[#9BA3B4] max-w-md">
-              Construct a planet with a Habitability Score above 70 to publish it to this exhibit&apos;s wall!
+            <p className="text-sm text-[#94A3B8] max-w-md">
+              Build a planet that scores 70 or more, then save it from its certificate to see it here.
             </p>
           </div>
         ) : (
@@ -54,10 +54,10 @@ export const MuseumGalleryModal: React.FC = () => {
                 className="glass-panel-interactive rounded-2xl p-4 flex flex-col justify-between gap-3 border border-white/10"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-[#00E5C7] bg-[#00E5C7]/10 px-2 py-0.5 rounded border border-[#00E5C7]/20">
+                  <span className="text-xs text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded border border-[#22D3EE]/20">
                     {planet.classification}
                   </span>
-                  <div className="flex items-center gap-1 text-[#37F2A0] font-mono font-bold text-sm">
+                  <div className="flex items-center gap-1 text-[#34D399] font-bold text-sm">
                     <Trophy className="w-3.5 h-3.5" />
                     {planet.score}
                   </div>
@@ -65,7 +65,7 @@ export const MuseumGalleryModal: React.FC = () => {
 
                 <div>
                   <h4 className="text-base font-bold text-white truncate">{planet.name}</h4>
-                  <div className="text-[11px] text-[#9BA3B4] font-mono mt-1">
+                  <div className="text-[11px] text-[#94A3B8] mt-1">
                     {planet.params.distanceAu.toFixed(2)} AU • {planet.habitability.surfaceTempCelsius}°C • {planet.habitability.derivedGravityG}g
                   </div>
                 </div>
@@ -77,11 +77,11 @@ export const MuseumGalleryModal: React.FC = () => {
                       name: planet.name,
                       tagline: planet.classification,
                       iconName: 'Globe',
-                      description: 'Loaded from Museum Discovery Gallery',
+                      description: 'Loaded from my gallery',
                       params: planet.params,
                     });
                   }}
-                  className="w-full min-h-[44px] rounded-xl bg-white/10 hover:bg-[#00E5C7] hover:text-black text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] rounded-xl bg-white/10 hover:bg-[#22D3EE] hover:text-black text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   Load World onto 3D Stage <ArrowRight className="w-4 h-4" />
                 </button>

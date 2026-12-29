@@ -3,9 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  * EXOPLANET BUILDER - Science Museum Kiosk Main Application Root
  *
- * HARDWARE LAYOUT CONSTRAINTS NOTE:
- * Touch controls are positioned within the 900–1200mm ergonomic reach zone
- * for a physical 55" vertical kiosk (1080x1920 portrait) and 1920x1080 landscape touch tables.
  */
 
 import React, { useEffect } from 'react';
@@ -22,6 +19,7 @@ import { AstrobiologyModal } from './components/overlays/AstrobiologyModal';
 import { SetiRadioModal } from './components/overlays/SetiRadioModal';
 import { MissionsModal } from './components/overlays/MissionsModal';
 import { InactivityPrompt } from './components/ui/InactivityPrompt';
+import { getTranslation } from './lib/i18n';
 
 export default function App() {
   const {
@@ -30,7 +28,9 @@ export default function App() {
     highContrast,
     largeTextMode,
     touchActivity,
+    language,
   } = useExhibitStore();
+  const t = getTranslation(language);
 
   // Reset inactivity timer on any user click or touch anywhere on screen
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function App() {
 
   return (
     <div
-      className={`w-screen h-screen overflow-hidden flex flex-col bg-[var(--void-950)] text-[var(--text-primary)] relative select-none transition-colors duration-300 ${
+      className={`w-screen h-[100dvh] overflow-hidden flex flex-col bg-[var(--void-950)] text-[var(--text-primary)] relative select-none transition-colors duration-300 ${
         themeMode === 'DAY' ? 'day-mode' : 'night-mode'
       } ${highContrast ? 'high-contrast' : ''} ${
         largeTextMode ? 'large-text-mode' : ''
@@ -59,7 +59,7 @@ export default function App() {
       <TopHeader />
 
       {/* Main Exhibit Stage Layout */}
-      <main className="flex-1 w-full h-full relative overflow-hidden flex flex-col lg:flex-row">
+      <main className="flex-1 min-h-0 w-full relative overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
         {/*
           =========================================================
           55" VERTICAL KIOSK (Portrait Branch) & TOUCH TABLE (Landscape Branch)
@@ -69,12 +69,15 @@ export default function App() {
         */}
 
         {/* 3D Planet WebGL Stage Area */}
-        <div className="w-full lg:w-1/2 h-[45vh] lg:h-full relative flex items-center justify-center p-2">
+        <div className="w-full lg:w-[46%] h-[42vh] sm:h-[48vh] lg:h-full shrink-0 relative flex items-center justify-center p-2">
           <PlanetScene />
+          <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-[#94A3B8] bg-black/30 backdrop-blur px-3 py-1 rounded-full border border-white/10">
+            {t.dragHint}
+          </div>
         </div>
 
         {/* Control & Telemetry Panel (Reach Zone) */}
-        <div className="w-full lg:w-1/2 h-[55vh] lg:h-full overflow-y-auto p-4 sm:p-6 flex flex-col gap-4 z-20">
+        <div className="w-full lg:w-[54%] lg:h-full lg:overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 z-20">
           {/* Habitability Gauge & Telemetry */}
           <HabitabilityGauge />
 
@@ -92,24 +95,20 @@ export default function App() {
       {appMode === 'SETI' && <SetiRadioModal />}
       {appMode === 'MISSIONS' && <MissionsModal />}
 
-      {/* Exhibit Footer Bar */}
-      <footer className="h-10 sm:h-12 px-4 sm:px-8 flex items-center justify-between border-t border-white/10 bg-[var(--void-900)] text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] z-50 shrink-0">
-        <span>Science Museum Kiosk // Exoplanet Exhibit ({themeMode === 'DAY' ? 'Day Solar Lab' : 'Night Deep Space'})</span>
-        <div className="flex items-center gap-6 hidden sm:flex">
-          <div className="flex items-center gap-2">
-            <div className={`w-3.5 h-3.5 border rounded-sm flex items-center justify-center text-[8px] ${highContrast ? 'border-[#00E5C7] text-[#00E5C7]' : 'border-current opacity-60'}`}>
-              ✓
-            </div>
-            <span>High Contrast {highContrast ? 'On' : 'Off'}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-3.5 h-3.5 border border-current opacity-60 rounded-sm flex items-center justify-center text-[8px]">
-              ✓
-            </div>
-            <span>Audio Assistance</span>
-          </div>
-          <span className="opacity-50">Station ID: VR-04A</span>
-        </div>
+      {/* Footer */}
+      <footer className="h-9 px-4 sm:px-6 flex items-center justify-between border-t border-white/[0.08] bg-[#060B18]/70 text-[11px] text-[#94A3B8] z-40 shrink-0">
+        <span className="truncate">{t.footerNote}</span>
+        <span className="hidden sm:inline">
+          Made by{' '}
+          <a
+            href="https://github.com/mortaja-nijul"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#E2E8F0] hover:text-[#22D3EE] transition-colors"
+          >
+            Khandokar Mortaja Nijul
+          </a>
+        </span>
       </footer>
 
       {/* Auto-Reset Inactivity Nudge Toast */}

@@ -2,16 +2,18 @@
 
 @layer base {
   :root {
-    --void-950: #05060A;
-    --void-900: #0B0E17;
-    --nebula-600: #5B3CFF;
-    --nebula-400: #8C6BFF;
-    --plasma-500: #00E5C7;
-    --solar-500: #FF9C3E;
-    --danger-500: #FF4D4D;
-    --success-500: #37F2A0;
-    --text-primary: #F4F6FB;
-    --text-muted: #9BA3B4;
+    --void-950: #060B18;
+    --void-900: #0C1426;
+    --nebula-600: #2563EB;
+    --nebula-400: #60A5FA;
+    --plasma-500: #22D3EE;
+    --solar-500: #FBBF24;
+    --danger-500: #F87171;
+    --success-500: #34D399;
+    --text-primary: #E2E8F0;
+    --text-muted: #94A3B8;
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
   }
 
   /* Day Mode Theme (Bright Solar Research Laboratory) */
@@ -42,13 +44,31 @@
     --text-muted: #E2E8F0;
   }
 
+  html, body, #root {
+    height: 100%;
+  }
+
   body {
     background-color: var(--void-950);
+    background-image:
+      radial-gradient(1200px 600px at 15% -10%, rgba(37, 99, 235, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, rgba(34, 211, 238, 0.08), transparent 60%);
     color: var(--text-primary);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    user-select: none;
-    -webkit-user-select: none;
+    font-family: var(--font-sans);
     touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--plasma-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Large text mode scaling */
@@ -58,33 +78,38 @@
 }
 
 .font-display {
-  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', var(--font-sans);
+  letter-spacing: -0.01em;
 }
 
 .font-heading {
-  font-family: 'Space Grotesk', 'Orbitron', sans-serif;
+  font-family: 'Space Grotesk', var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 /* Kiosk Glass Panel Styling */
 .glass-panel {
-  background: rgba(11, 14, 23, 0.65);
+  background: linear-gradient(180deg, rgba(15, 25, 48, 0.72), rgba(12, 20, 38, 0.62));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
 .glass-panel-interactive {
-  background: rgba(11, 14, 23, 0.75);
+  background: linear-gradient(180deg, rgba(15, 25, 48, 0.8), rgba(12, 20, 38, 0.72));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.16);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-interactive:hover, .glass-panel-interactive:focus-within {
-  border-color: rgba(0, 229, 199, 0.4);
-  box-shadow: 0 0 20px rgba(0, 229, 199, 0.15);
+  border-color: rgba(34,211,238, 0.4);
+  box-shadow: 0 0 20px rgba(34,211,238, 0.15);
 }
 
 /* Day Mode Glass Panels */
@@ -123,22 +148,45 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(5, 6, 10, 0.5);
+  background: rgba(6, 11, 24, 0.5);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(140, 107, 255, 0.3);
+  background: rgba(96,165,250, 0.3);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 229, 199, 0.6);
+  background: rgba(34,211,238, 0.6);
 }
 
 /* Radial Knob Glows */
 .knob-glow {
-  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 229, 199, 0.2);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 15px rgba(34,211,238, 0.2);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+
+/* Keyboard focus ring for tab and menu items */
+.tab-btn[aria-selected="true"] {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.55);
+  color: #E2E8F0;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft deep-space glow behind the whole app in night mode */
+.night-mode {
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(34, 211, 238, 0.07), transparent 60%);
+}

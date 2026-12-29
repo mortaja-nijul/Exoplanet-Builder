@@ -57,9 +57,10 @@ const AtmosphereLimbMaterial = ({ color }: { color: string }) => {
       varying vec3 vPosition;
       void main() {
         vec3 viewDir = normalize(-vPosition);
+        // Soft fresnel halo: clear in the middle, glowing at the edge
         float rim = 1.0 - max(0.0, dot(vNormal, viewDir));
-        float intensity = pow(rim, 3.2);
-        gl_FragColor = vec4(color, intensity * 0.9);
+        float intensity = pow(rim, 2.6);
+        gl_FragColor = vec4(color, intensity * 0.75);
       }
     `,
   }), [color]);
@@ -70,7 +71,8 @@ const AtmosphereLimbMaterial = ({ color }: { color: string }) => {
       args={[shader]}
       transparent={true}
       blending={THREE.AdditiveBlending}
-      side={THREE.BackSide}
+      side={THREE.FrontSide}
+      depthWrite={false}
     />
   );
 };
@@ -131,7 +133,7 @@ const PlanetMesh: React.FC = () => {
       } else if (score >= 50) {
         color = '#818CF8'; // Lush Indigo/Violet
       } else if (co2 > 30) {
-        color = '#FF9C3E'; // Heavy CO2 Orange
+        color = '#FBBF24'; // Heavy CO2 Orange
       } else {
         color = '#E11D48'; // Dense Murky Carmine
       }
@@ -159,14 +161,15 @@ const PlanetMesh: React.FC = () => {
   });
 
   // Calculate mesh scale based on radiusEarth (clamped for display)
-  const planetRadiusScale = Math.min(2.2, Math.max(0.8, params.radiusEarth * 1.2));
+  // 0.4 R⊕ -> 0.95, 1 R⊕ -> 1.25, 2.5 R⊕ -> 1.6 so the planet and its rings always stay inside the view
+  const planetRadiusScale = Math.min(1.6, Math.max(0.95, 0.95 + (params.radiusEarth - 0.4) * 0.5));
   const tiltRad = (params.axialTiltDeg * Math.PI) / 180;
 
   return (
     <group ref={planetGroupRef} rotation={[0, 0, tiltRad]}>
       {/* 1. Core Photorealistic Planet Globe */}
       <mesh scale={[planetRadiusScale, planetRadiusScale, planetRadiusScale]}>
-        <sphereGeometry args={[1.8, 128, 128]} />
+        <sphereGeometry args={[1, 128, 128]} />
         <meshStandardMaterial
           map={textures.colorMap}
           bumpMap={textures.bumpMap}
@@ -189,7 +192,7 @@ const PlanetMesh: React.FC = () => {
             planetRadiusScale * (params.atmosphereLayerMode === 'dense' ? 1.022 : params.atmosphereLayerMode === 'toxic' ? 1.03 : 1.012),
           ]}
         >
-          <sphereGeometry args={[1.8, 96, 96]} />
+          <sphereGeometry args={[1, 96, 96]} />
           <meshStandardMaterial
             map={textures.cloudMap}
             transparent={true}
@@ -209,7 +212,7 @@ const PlanetMesh: React.FC = () => {
             planetRadiusScale * rimScale,
           ]}
         >
-          <sphereGeometry args={[1.8, 64, 64]} />
+          <sphereGeometry args={[1, 64, 64]} />
           <AtmosphereLimbMaterial color={atmosphereColor} />
         </mesh>
       )}
@@ -217,7 +220,7 @@ const PlanetMesh: React.FC = () => {
       {/* 4. Planetary Rings (if enabled) */}
       {params.hasRings && (
         <mesh ref={ringMeshRef} rotation={[Math.PI / 2.5, 0, 0]}>
-          <ringGeometry args={[planetRadiusScale * 2.2, planetRadiusScale * 3.4, 96]} />
+          <ringGeometry args={[planetRadiusScale * 1.3, planetRadiusScale * 1.95, 128]} />
           <meshStandardMaterial
             color={atmosphereColor}
             transparent={true}
@@ -243,12 +246,12 @@ export const PlanetScene: React.FC = () => {
     >
       <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
         <Canvas
-          camera={{ position: [0, 0, 7.5], fov: 45 }}
+          camera={{ position: [0, 0, 7.3], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
           className="w-full h-full"
         >
           {/* Main Stellar Light Source (Sun) */}
-          <ambientLight intensity={isDayMode ? 0.65 : 0.25} />
+          <ambientLight intensity={isDayMode ? 0.7 : 0.42} />
           <directionalLight
             position={[6, 3, 6]}
             intensity={Math.min(3.5, Math.max(1.0, (isDayMode ? 2.8 : 2.2) / params.distanceAu))}
@@ -278,7 +281,7 @@ export const PlanetScene: React.FC = () => {
           {/* Interactive Touch/Mouse Orbit Controls */}
           <OrbitControls
             enableZoom={true}
-            minDistance={4}
+            minDistance={4.5}
             maxDistance={12}
             enablePan={false}
             autoRotate={false}
