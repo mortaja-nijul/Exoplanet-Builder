@@ -6,7 +6,7 @@
 
 A 3D science-museum exhibit in the browser. Visitors change the star, the air and the size of a planet, and a habitability score changes with every move.
 
-<a href="https://exoplanet-builder-603695200346.asia-southeast1.run.app/"><img src="https://img.shields.io/badge/Live%20site-6D28D9?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Live site"></a>
+<a href="https://exoplanet-builder-zeta.vercel.app/"><img src="https://img.shields.io/badge/Live%20site-6D28D9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live site"></a>
 <a href="https://nijul.vercel.app"><img src="https://img.shields.io/badge/Portfolio-16181B?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
 <a href="https://github.com/mortaja-nijul/Exoplanet-Builder/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mortaja-nijul/Exoplanet-Builder/ci.yml?branch=main&style=for-the-badge&label=Tests&logo=githubactions&logoColor=white" alt="Tests"></a>
 
@@ -34,7 +34,7 @@ A 3D science-museum exhibit in the browser. Visitors change the star, the air an
 
 ## Try it
 
-Open the [live site](https://exoplanet-builder-603695200346.asia-southeast1.run.app/) and press **Start building**, or take the 30-second tour first. Choose **Pyros-9** to see a planet go wrong, then try to repair it. It works on a computer, a tablet or a phone.
+Open the [live site](https://exoplanet-builder-zeta.vercel.app/) and press **Start building**, or take the 30-second tour first. Choose **Pyros-9** to see a planet go wrong, then try to repair it. It works on a computer, a tablet or a phone.
 
 ## About
 
@@ -73,15 +73,16 @@ Gravity is mass divided by the square of the radius. The temperature comes from 
 | Front end | React 19, TypeScript, Vite, Tailwind CSS 4 |
 | 3D | Three.js, React Three Fiber, Drei |
 | State | Zustand |
-| Back end | Node.js, Express 4. The Gemini key stays on the server |
+| Back end | A Vercel function for the bio-probe, or Node.js with Express 4 when you run it yourself. The Gemini key stays on the server |
 | Tests | Vitest, run on every pull request with GitHub Actions |
-| Hosting | Vercel and Google Cloud Run |
+| Hosting | Vercel, deployed from `main` |
 
 ## Project structure
 
 ```
 .
-├── server.ts               # Express server and the Gemini request
+├── api/astrobiology.ts     # the bio-probe request, used by Vercel and by the server
+├── server.ts               # Express server for running it yourself
 ├── tests/                  # tests for the score, the worlds, the missions and the languages
 └── src/
     ├── components/
