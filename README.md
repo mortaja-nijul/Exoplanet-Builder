@@ -20,7 +20,7 @@ A 3D science-museum exhibit in the browser. Visitors change the star, the air an
 
 ---
 
-<p align="center"><img src="docs/main.png" width="100%" alt="A blue ringed planet beside its score of 75, temperature, gases and controls"></p>
+<p align="center"><img src="docs/main.png" width="100%" alt="A blue ringed planet beside its score of 60, temperature, gases and controls"></p>
 
 | A world with a runaway greenhouse | Missions |
 |---|---|
@@ -63,7 +63,7 @@ Gravity is mass divided by the square of the radius. The temperature comes from 
 
 | Layer | Used |
 |---|---|
-| Front end | React 19, TypeScript, Vite, Tailwind CSS 4, Motion |
+| Front end | React 19, TypeScript, Vite, Tailwind CSS 4 |
 | 3D | Three.js, React Three Fiber, Drei |
 | State | Zustand |
 | Back end | Node.js, Express 4. The Gemini key stays on the server |
@@ -99,7 +99,7 @@ Everything except the bio-probe works without a key. `npm run lint` checks the t
 
 ## Known limits
 
-- It is made for a large screen. On a shorter screen the score card can be cut off, and it is not made for phones.
+- It is made for a large screen. It is not made for phones.
 - The gallery is kept in memory, so refreshing the page empties it.
 - The bio-probe report is imagination, not evidence of life.
 
