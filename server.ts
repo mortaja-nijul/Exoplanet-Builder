@@ -28,11 +28,6 @@ async function startServer() {
       }
       aiClient = new GoogleGenAI({
         apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build',
-          },
-        },
       });
     }
     return aiClient;
