@@ -24,32 +24,32 @@ const GASES: GasMeta[] = [
     key: 'n2',
     formula: 'N₂',
     name: 'Nitrogen',
-    color: '#8C6BFF',
-    badgeBg: 'bg-[#8C6BFF]/15 text-[#8C6BFF] border-[#8C6BFF]/30',
+    color: '#60A5FA',
+    badgeBg: 'bg-[#60A5FA]/15 text-[#60A5FA] border-[#60A5FA]/30',
     icon: <Wind className="w-4 h-4" />,
   },
   {
     key: 'o2',
     formula: 'O₂',
     name: 'Oxygen',
-    color: '#00E5C7',
-    badgeBg: 'bg-[#00E5C7]/15 text-[#00E5C7] border-[#00E5C7]/30',
+    color: '#22D3EE',
+    badgeBg: 'bg-[#22D3EE]/15 text-[#22D3EE] border-[#22D3EE]/30',
     icon: <Sparkles className="w-4 h-4" />,
   },
   {
     key: 'co2',
     formula: 'CO₂',
     name: 'Carbon Dioxide',
-    color: '#FF9C3E',
-    badgeBg: 'bg-[#FF9C3E]/15 text-[#FF9C3E] border-[#FF9C3E]/30',
+    color: '#FBBF24',
+    badgeBg: 'bg-[#FBBF24]/15 text-[#FBBF24] border-[#FBBF24]/30',
     icon: <Flame className="w-4 h-4" />,
   },
   {
     key: 'ch4',
     formula: 'CH₄',
     name: 'Methane',
-    color: '#37F2A0',
-    badgeBg: 'bg-[#37F2A0]/15 text-[#37F2A0] border-[#37F2A0]/30',
+    color: '#34D399',
+    badgeBg: 'bg-[#34D399]/15 text-[#34D399] border-[#34D399]/30',
     icon: <ShieldAlert className="w-4 h-4" />,
   },
   {
@@ -70,11 +70,11 @@ export const MixSlider: React.FC = () => {
     <div className="glass-panel rounded-2xl p-4 flex flex-col gap-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <span className="text-sm font-semibold text-[#F4F6FB] flex items-center gap-2">
-          <Wind className="w-4 h-4 text-[#00E5C7]" />
+        <span className="text-sm font-semibold text-[#E2E8F0] flex items-center gap-2">
+          <Wind className="w-4 h-4 text-[#22D3EE]" />
           Atmospheric Gas Composition
         </span>
-        <span className="text-xs font-mono text-[#00E5C7] bg-[#00E5C7]/10 px-2 py-0.5 rounded-full border border-[#00E5C7]/30">
+        <span className="text-xs font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded-full border border-[#22D3EE]/30">
           Auto-Normalized (Total: 100%)
         </span>
       </div>
@@ -124,11 +124,11 @@ export const MixSlider: React.FC = () => {
                   value={val}
                   onChange={(e) => updateCompositionGas(gas.key, parseFloat(e.target.value))}
                   aria-label={`${gas.name} (${gas.formula}) percentage`}
-                  className="w-full h-2.5 bg-black/50 rounded-lg appearance-none cursor-pointer accent-[#00E5C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5C7]"
+                  className="w-full h-2.5 bg-black/50 rounded-lg appearance-none cursor-pointer accent-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
                 />
               </div>
 
-              <span className="text-[10px] text-[#9BA3B4] font-medium truncate">
+              <span className="text-[10px] text-[#94A3B8] font-medium truncate">
                 {gas.name}
               </span>
             </div>

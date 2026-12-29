@@ -69,7 +69,7 @@ export const EonTimeLapse: React.FC = () => {
       title: 'Phanerozoic',
       ageGyr: '0.54 Ga – Modern',
       description: 'Biosphere climax. Oxygen equilibrium supports complex multicellular life.',
-      icon: <ShieldCheck className="w-4 h-4 text-[#37F2A0]" />,
+      icon: <ShieldCheck className="w-4 h-4 text-[#34D399]" />,
       applyState: () => {
         soundFx.playKnobTick(800);
         updateParam('atmospherePressureAtm', 1.0);
@@ -88,11 +88,11 @@ export const EonTimeLapse: React.FC = () => {
   return (
     <div className="p-4 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-bold uppercase tracking-wider text-[#9BA3B4] flex items-center gap-2 font-display">
-          <Clock className="w-4 h-4 text-[#00E5C7]" />
+        <label className="text-xs font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-2 font-display">
+          <Clock className="w-4 h-4 text-[#22D3EE]" />
           Geological Eon Time-Lapse (4.5 Billion Years)
         </label>
-        <span className="text-[11px] font-mono text-[#00E5C7] font-bold">
+        <span className="text-[11px] font-mono text-[#22D3EE] font-bold">
           {eons.find((e) => e.id === activeEon)?.ageGyr}
         </span>
       </div>
@@ -107,8 +107,8 @@ export const EonTimeLapse: React.FC = () => {
               onClick={() => handleSelectEon(eon)}
               className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1 cursor-pointer ${
                 isActive
-                  ? 'bg-[#00E5C7]/15 border-[#00E5C7] text-white shadow-[0_0_12px_rgba(0,229,199,0.25)]'
-                  : 'bg-white/5 border-white/10 text-[#9BA3B4] hover:bg-white/10 hover:text-white'
+                  ? 'bg-[#22D3EE]/15 border-[#22D3EE] text-white shadow-[0_0_12px_rgba(34,211,238,0.25)]'
+                  : 'bg-white/5 border-white/10 text-[#94A3B8] hover:bg-white/10 hover:text-white'
               }`}
             >
               <div className="flex items-center justify-between w-full">
@@ -126,7 +126,7 @@ export const EonTimeLapse: React.FC = () => {
       </div>
 
       {/* Active Eon Description */}
-      <p className="text-[11px] text-[#9BA3B4] leading-relaxed font-mono bg-white/5 p-2.5 rounded-xl border border-white/5">
+      <p className="text-[11px] text-[#94A3B8] leading-relaxed font-mono bg-white/5 p-2.5 rounded-xl border border-white/5">
         {eons.find((e) => e.id === activeEon)?.description}
       </p>
     </div>

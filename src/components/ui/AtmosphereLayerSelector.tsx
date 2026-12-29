@@ -61,18 +61,18 @@ export const AtmosphereLayerSelector: React.FC = () => {
     <div className="glass-panel rounded-2xl p-3.5 flex flex-col gap-2.5">
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-[#00E5C7]/15 border border-[#00E5C7]/30 text-[#00E5C7]">
+          <div className="p-1.5 rounded-lg bg-[#22D3EE]/15 border border-[#22D3EE]/30 text-[#22D3EE]">
             <Layers className="w-4 h-4" />
           </div>
           <span className="text-xs font-bold uppercase font-display tracking-tight text-white flex items-center gap-1.5">
             Atmospheric Layer Generator
-            <span className="text-[10px] font-mono text-[#00E5C7] bg-[#00E5C7]/10 px-2 py-0.5 rounded border border-[#00E5C7]/30">
+            <span className="text-[10px] font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2 py-0.5 rounded border border-[#22D3EE]/30">
               3D Dynamic Density
             </span>
           </span>
         </div>
 
-        <div className="text-[11px] font-mono text-[#9BA3B4] hidden sm:flex items-center gap-1">
+        <div className="text-[11px] font-mono text-[#94A3B8] hidden sm:flex items-center gap-1">
           <Sparkles className="w-3 h-3 text-amber-400" />
           <span>Habitability Color Blend: {habitability.totalScore}%</span>
         </div>
@@ -89,7 +89,7 @@ export const AtmosphereLayerSelector: React.FC = () => {
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between min-h-[72px] group ${
                 isSelected
                   ? m.activeClass
-                  : 'bg-black/30 border-white/10 hover:border-white/20 text-[#9BA3B4] hover:text-white'
+                  : 'bg-black/30 border-white/10 hover:border-white/20 text-[#94A3B8] hover:text-white'
               }`}
             >
               <div className="flex items-center justify-between w-full">
@@ -100,13 +100,13 @@ export const AtmosphereLayerSelector: React.FC = () => {
                   <span className="text-xs font-bold font-heading text-white">{m.label}</span>
                 </div>
                 <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded uppercase ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-[#9BA3B4]'
+                  isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-[#94A3B8]'
                 }`}>
                   {m.badgeText}
                 </span>
               </div>
 
-              <div className="text-[10px] text-[#9BA3B4] font-mono mt-1.5 truncate">
+              <div className="text-[10px] text-[#94A3B8] font-mono mt-1.5 truncate">
                 {m.sublabel}
               </div>
             </button>
