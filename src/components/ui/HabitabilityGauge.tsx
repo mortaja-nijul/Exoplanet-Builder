@@ -46,7 +46,7 @@ export const HabitabilityGauge: React.FC = () => {
   const offset = strokeDash - (strokeDash * animatedScore) / 100;
 
   return (
-    <div className="glass-panel rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
+    <div className="glass-panel rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden shrink-0">
       {/* Upper Score Card Row */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Left: Circular SVG Score Gauge with 72px Tabular Number */}
