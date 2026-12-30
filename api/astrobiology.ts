@@ -27,7 +27,7 @@ export async function runAstrobiologyProbe(body: any) {
     throw new ProbeInputError('Missing planet parameters');
   }
 
-  const ai = getClient();
+  const gemini = getClient();
 
   const prompt = `Analyze this simulated exoplanet for speculative alien evolution and biosignatures:
 Planet Name: ${params.planetName || 'Uncharted World'}
@@ -42,7 +42,7 @@ Classification: ${habitability.classification}
 
 Based strictly on planetary physics and biochemistry, evaluate if alien life or biogenic activity could exist here. Provide structured scientific findings and speculative species taxonomy.`;
 
-  const response = await ai.models.generateContent({
+  const response = await gemini.models.generateContent({
     model: 'gemini-3.6-flash',
     contents: prompt,
     config: {
