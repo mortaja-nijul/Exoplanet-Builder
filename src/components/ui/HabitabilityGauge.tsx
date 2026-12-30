@@ -48,7 +48,7 @@ export const HabitabilityGauge: React.FC = () => {
   return (
     <div className="glass-panel rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden shrink-0">
       {/* Upper Score Card Row */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col min-[1400px]:flex-row items-stretch min-[1400px]:items-center justify-between gap-4">
         {/* Left: Circular SVG Score Gauge with 72px Tabular Number */}
         <div className="flex items-center gap-4">
           <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
@@ -112,7 +112,7 @@ export const HabitabilityGauge: React.FC = () => {
         </div>
 
         {/* Right Quick Telemetry Chips */}
-        <div className="grid grid-cols-2 gap-2 shrink-0 text-left text-sm w-full sm:w-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-4 min-[1400px]:grid-cols-2 gap-2 shrink-0 text-left text-sm w-full min-[1400px]:w-auto">
           <div className="bg-white/[0.03] px-3 py-2 rounded-xl border border-white/[0.06] flex items-center gap-2.5">
             <Thermometer className="w-4 h-4 text-[#FBBF24]" />
             <div>
