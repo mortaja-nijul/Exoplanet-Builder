@@ -122,4 +122,4 @@ Everything except the bio-probe works without a key. `npm run lint` checks the t
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE) © 2026 Khandokar Mortaja Nijul. See also the [NOTICE](NOTICE) file.
