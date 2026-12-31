@@ -22,15 +22,15 @@ A 3D science-museum exhibit in the browser. Visitors change the star, the air an
 
 ---
 
-<p align="center"><img src="docs/main.png" width="100%" alt="A blue planet beside its score of 98, temperature, water state and the star controls"></p>
+<p align="center"><img src="docs/main.png" width="100%" alt="An Earth-like planet with oceans, green land and clouds beside its score of 98"></p>
 
 | Start screen | A world with a runaway greenhouse |
 |---|---|
 | ![The start screen with Start building and the quick tour](docs/start.png) | ![A red planet with a toxic atmosphere and a score of 16](docs/pyros.png) |
 
-| Missions | On a phone |
+| The star system | On a phone |
 |---|---|
-| ![Four missions, such as Red Dwarf Oasis](docs/missions.png) | <img src="docs/phone.png" width="260" alt="The planet and the score on a phone screen"> |
+| ![The star, the planet on its orbit and the green liquid water zone](docs/system.png) | <img src="docs/phone.png" width="260" alt="The planet and the score on a phone screen"> |
 
 ## Try it
 
@@ -44,7 +44,9 @@ The project was made for the course CSE 441, UI & UX Design. The idea is a museu
 
 | | |
 |---|---|
-| **3D planet** | The surface, clouds, air and rings are drawn from the numbers you choose. A flat picture is used if the browser has no WebGL |
+| **3D planet** | Oceans, land, ice caps, clouds and rings are drawn from the numbers you choose. Ice grows as the planet cools, city lights glow on the night side, and the light takes the colour of your star. A flat picture is used if the browser has no WebGL |
+| **Star system view** | See the star, your planet moving on its orbit and the green zone where water can stay liquid |
+| **Camera and depth** | The camera flies in when you start and glides between views; panels tilt gently toward the mouse |
 | **Controls** | Four tabs: star type and distance, the air (pressure, clouds and five gases that always add up to 100%), the planet body (mass, radius, tilt, rings) and a time-lapse |
 | **Habitability score** | From 0 to 100, with the temperature, state of water, gravity and warnings |
 | **Six ready planets** | From an Earth twin to an airless desert |

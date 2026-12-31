@@ -500,7 +500,7 @@ export const PlanetScene: React.FC = () => {
               role="tab"
               aria-selected={view === v}
               onClick={() => setView(v)}
-              className={`h-9 px-3 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer ${
+              className={`h-9 px-3 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-2 transition-colors cursor-pointer ${
                 view === v ? 'bg-[#22D3EE]/15 text-white' : 'text-[#94A3B8] hover:text-white'
               }`}
             >
