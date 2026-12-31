@@ -7,6 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { useExhibitStore } from '../../store/useExhibitStore';
 import { AstrobiologyReport } from '../../types';
+import { buildLocalBioProbeReport } from '../../lib/localBioProbe';
 import { soundFx } from '../../lib/soundFx';
 import {
   Dna,
@@ -47,26 +48,19 @@ export const AstrobiologyModal: React.FC = () => {
       } catch {
         json = null;
       }
-      if (!json) {
-        throw new Error(
-          res.status === 404
-            ? "The Bio-Probe can't reach its server from this page. Open the live site to scan your planet."
-            : 'The Bio-Probe could not finish the scan. Please try again in a moment.'
-        );
-      }
+      if (!json) throw new Error(`Bio-Probe server answered ${res.status}`);
       if (json.success && json.data) {
         setReport(json.data);
         soundFx.playCelebration();
       } else {
-        throw new Error(json.error || 'Failed to scan biogenic activity.');
+        throw new Error(json.error || 'Bio-Probe server returned no report');
       }
     } catch (err: unknown) {
-      console.error('Astrobiology probe error:', err);
-      setErrorMsg(
-        err instanceof TypeError
-          ? 'The Bio-Probe is offline. Check your internet connection and try again.'
-          : (err as Error).message || 'The Bio-Probe could not finish the scan. Please try again in a moment.'
-      );
+      // The server can't answer (no key, offline or no server on this page):
+      // build the report from the planet's own numbers instead.
+      console.warn('Bio-Probe server unavailable, using the built-in report:', err);
+      setReport(buildLocalBioProbeReport(params, habitability));
+      soundFx.playCelebration();
     } finally {
       setLoading(false);
     }
@@ -196,6 +190,7 @@ export const AstrobiologyModal: React.FC = () => {
               </div>
 
               {/* Speculative Alien Taxonomy Cards */}
+              {report.alienTaxonomy.length > 0 && (
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-[#94A3B8] flex items-center gap-2">
                   <Bug className="w-4 h-4 text-[#FBBF24]" />
@@ -233,6 +228,7 @@ export const AstrobiologyModal: React.FC = () => {
                   ))}
                 </div>
               </div>
+              )}
             </div>
           ) : null}
         </div>
