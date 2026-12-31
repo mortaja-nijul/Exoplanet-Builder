@@ -107,7 +107,11 @@ export default async function handler(req: any, res: any) {
     if (status === 500) console.error('Astrobiology API error:', err);
     return res.status(status).json({
       success: false,
-      error: err?.message || 'Failed to generate astrobiology probe report',
+      // Keep server details in the logs; show visitors a plain message.
+      error:
+        status === 400
+          ? err.message
+          : 'The Bio-Probe is not available right now. Please try again later.',
     });
   }
 }
