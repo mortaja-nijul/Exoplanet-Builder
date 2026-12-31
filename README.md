@@ -51,7 +51,7 @@ The project was made for the course CSE 441, UI & UX Design. The idea is a museu
 | **Habitability score** | From 0 to 100, with the temperature, state of water, gravity and warnings |
 | **Six ready planets** | From an Earth twin to an airless desert |
 | **Four missions** | Goals such as "liquid water around a red dwarf" |
-| **Bio-probe** | Google Gemini writes a made-up report about possible life on your planet |
+| **Bio-probe** | A report about possible life on your planet, built from its temperature, water, air and gravity. With a Gemini key on the server, Google Gemini writes a longer one |
 | **SETI receiver** | A radio tuner made for play, not a real observation |
 | **Gallery and certificate** | Keep the planets you built and get a certificate with your score |
 | **Easy to use** | English, Spanish and Chinese, high contrast, large text, read aloud, keyboard support and a reset when nobody is there |
@@ -107,7 +107,7 @@ cp .env.example .env        # put your GEMINI_API_KEY here
 npm run dev                 # http://localhost:3000
 ```
 
-Everything except the bio-probe works without a key. `npm run lint` checks the types and `npm test` runs the tests. For the finished version, run `npm run build`, then `NODE_ENV=production npm start`.
+Everything works without a key; the bio-probe then uses its built-in report. `npm run lint` checks the types and `npm test` runs the tests. For the finished version, run `npm run build`, then `NODE_ENV=production npm start`.
 
 ## Known limits
 

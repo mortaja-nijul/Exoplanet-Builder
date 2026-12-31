@@ -132,7 +132,7 @@ export const ControlDeck: React.FC = () => {
           <span className="text-xs text-[#94A3B8] hidden sm:inline">{t.presetHint}</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {PRESET_PLANETS.map((preset) => {
             const isSelected = params.planetName === preset.params.planetName;
             return (
