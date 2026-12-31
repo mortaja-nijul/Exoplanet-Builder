@@ -8,6 +8,9 @@ import * as THREE from 'three';
 import { ExoplanetParams, HabitabilityBreakdown } from '../types';
 import { fbm3D } from './proceduralNoise';
 
+// Turns a noise value (roughly -0.2 to 0.2) into 0..1
+const n01 = (v: number) => Math.min(1, Math.max(0, 0.5 + v * 2.3));
+
 export interface GeneratedPlanetTextures {
   colorMap: THREE.CanvasTexture;
   bumpMap: THREE.CanvasTexture;
@@ -71,11 +74,38 @@ export function generatePhotorealisticTextures(
   const h2o = params.atmosphereComposition.h2o;
   const o2 = params.atmosphereComposition.o2;
 
-  // Water level threshold based on H2O abundance
-  const waterLevel = h2o > 0.05 ? 0.48 - Math.min(0.2, h2o * 0.15) : 1.0;
+  // Pass 1: terrain height for every pixel, spread out to fill 0..1
+  const elevations = new Float32Array(width * height);
+  for (let py = 0; py < height; py++) {
+    const lat = (1.0 - py / height) * Math.PI - Math.PI / 2;
+    const cosLat = Math.cos(lat);
+    const sinLat = Math.sin(lat);
+    for (let px = 0; px < width; px++) {
+      const lon = (px / width) * 2 * Math.PI - Math.PI;
+      const x = cosLat * Math.cos(lon);
+      const y = sinLat;
+      const z = cosLat * Math.sin(lon);
+      const raw = fbm3D(x * 1.8, y * 1.8, z * 1.8, 6, 2.0, 0.5) * 0.75 + fbm3D(x * 6.0, y * 6.0, z * 6.0, 4, 2.2, 0.5) * 0.25;
+      elevations[py * width + px] = Math.min(1, Math.max(0, 0.5 + raw * 1.6));
+    }
+  }
 
-  // Ice Cap Extent based on temperature
-  const iceCapLatThreshold = tempC < -30 ? 0.2 : tempC < 0 ? 0.45 : tempC < 30 ? 0.72 : 0.95;
+  // How much of the surface is covered by oceans (or lakes of lava or methane)
+  const pressure = params.atmospherePressureAtm;
+  let seaFraction: number;
+  if (pressure < 0.006) seaFraction = 0.0; // no air, no open water
+  else if (tempC > 90 || co2 > 50) seaFraction = 0.22; // lava lowlands
+  else if (ch4 > 15) seaFraction = 0.3; // methane lakes
+  else seaFraction = Math.min(0.75, Math.max(0.2, 0.42 + h2o * 0.22));
+
+  // Pick the height below which a pixel is sea, so the planet really has that share of sea
+  const sample: number[] = [];
+  for (let i = 0; i < elevations.length; i += 97) sample.push(elevations[i]);
+  sample.sort((a, b) => a - b);
+  const waterLevel = seaFraction <= 0 ? -1 : sample[Math.min(sample.length - 1, Math.floor(seaFraction * sample.length))];
+
+  // Ice caps grow as the planet cools and disappear on hot worlds
+  const iceCapLatThreshold = Math.min(1.08, Math.max(0.05, 0.8 + (tempC - 15) * 0.012));
 
   // Atmospheric Layer Parameters based on atmosphereLayerMode & habitability score
   const layerMode = params.atmosphereLayerMode || 'dense';
@@ -134,13 +164,7 @@ export function generatePhotorealisticTextures(
 
       const idx = (py * width + px) * 4;
 
-      // Primary continent elevation noise (large scale)
-      const nBase = fbm3D(x * 1.8, y * 1.8, z * 1.8, 6, 2.0, 0.5);
-      // Secondary detail noise for mountain ranges & coastlines
-      const nDetail = fbm3D(x * 6.0, y * 6.0, z * 6.0, 4, 2.2, 0.5);
-      
-      // Combined terrain height (0 to 1)
-      let elevation = nBase * 0.75 + nDetail * 0.25;
+      const elevation = elevations[py * width + px];
 
       // Ice cap modifier
       const isPolarIce = absLat > iceCapLatThreshold + (fbm3D(x * 3, y * 3, z * 3) - 0.5) * 0.15;
@@ -162,7 +186,7 @@ export function generatePhotorealisticTextures(
         bumpVal = Math.floor(elevation * 255);
       } else if (tempC > 90 || co2 > 50) {
         // Scorching Volcanic / Venusian
-        if (elevation < waterLevel * 0.8) {
+        if (elevation < waterLevel) {
           r = 180; g = 40; b = 10; // Lava rivers
           bumpVal = 30;
           specVal = 255;
@@ -181,22 +205,32 @@ export function generatePhotorealisticTextures(
           bumpVal = Math.floor(elevation * 255);
           specVal = 30;
         }
+      } else if (params.atmospherePressureAtm < 0.006) {
+        // Airless rock: dusty plains, darker basins and bright crater rims
+        const crater = fbm3D(x * 14, y * 14, z * 14, 3, 2.0, 0.5);
+        const shade = 0.7 + elevation * 0.45 + crater * 0.6;
+        r = Math.min(255, Math.round(150 * shade));
+        g = Math.min(255, Math.round(96 * shade));
+        b = Math.min(255, Math.round(72 * shade));
+        bumpVal = Math.floor(Math.min(1, elevation + Math.abs(crater) * 0.8) * 255);
+        specVal = 10;
       } else {
         // Terran / Earth-Like / Desert Planet
         if (elevation < waterLevel) {
           // Ocean / Water Body
-          const depth = (waterLevel - elevation) / waterLevel;
-          if (depth < 0.12) {
-            // Shallow Reef / Coastal turquoise waters
-            r = 0; g = 200; b = 210;
-          } else if (depth < 0.35) {
-            // Continental Shelf Aqua Blue
-            r = 0; g = 119; b = 182;
+          const depth = Math.min(1, (waterLevel - elevation) / Math.max(0.05, waterLevel));
+          // Shallow turquoise near the coast fading to deep navy
+          const k = Math.pow(depth, 0.55);
+          r = Math.round(28 * (1 - k) + 6 * k);
+          g = Math.round(150 * (1 - k) + 38 * k);
+          b = Math.round(190 * (1 - k) + 92 * k);
+          if (tempC < 2 && absLat > iceCapLatThreshold - 0.12) {
+            // Sea ice
+            r = 215; g = 232; b = 245;
+            specVal = 140;
           } else {
-            // Abyssal Deep Navy Blue
-            r = 2; g = 24; b = 60;
+            specVal = 255;
           }
-          specVal = 255; // High mirror specular reflection on oceans
           bumpVal = 0;
         } else {
           // Landmass
@@ -208,26 +242,35 @@ export function generatePhotorealisticTextures(
             r = 250; g = 250; b = 255;
             bumpVal = 180;
             specVal = 120;
-          } else if (landHeight < 0.08) {
-            // Coastal Sandy Beach / Savannah
-            r = 225; g = 190; b = 135;
-            bumpVal = 40;
+          } else if (landHeight < 0.04) {
+            // Beaches
+            r = 206; g = 186; b = 140;
+            bumpVal = 30;
           } else if (landHeight < 0.55) {
-            // Vegetation / Forests / Grasslands
-            if (h2o > 0.3 && o2 > 10) {
-              // Rich Lush Green Forests
-              const vegNoise = fbm3D(x * 12, y * 12, z * 12);
-              r = 30 + Math.floor(vegNoise * 20);
-              g = 120 + Math.floor(vegNoise * 40);
-              b = 50 + Math.floor(vegNoise * 20);
-            } else {
-              // Arid Savannah Ochre
-              r = 180; g = 140; b = 90;
-            }
+            // Forests near the equator and mid-latitudes, deserts around 25°, tundra near the poles
+            const vegNoise = n01(fbm3D(x * 12, y * 12, z * 12));
+            const desertBelt = Math.exp(-Math.pow((absLat - 0.28) / 0.1, 2));
+            const wet = h2o > 0.3 && o2 > 10 && tempC > -5;
+            const dryness = wet ? Math.min(1, desertBelt * 0.9 + Math.max(0, (tempC - 32) / 30)) : 1;
+            const tundra = Math.max(0, Math.min(1, (absLat - (iceCapLatThreshold - 0.22)) / 0.2));
+            // green
+            let gr = 38 + vegNoise * 26, gg = 92 + vegNoise * 46, gb = 44 + vegNoise * 16;
+            // desert / dry rock
+            const dr = 196 + vegNoise * 20, dg = 160 + vegNoise * 16, db = 108 + vegNoise * 10;
+            gr = gr * (1 - dryness) + dr * dryness;
+            gg = gg * (1 - dryness) + dg * dryness;
+            gb = gb * (1 - dryness) + db * dryness;
+            // tundra
+            r = Math.round(gr * (1 - tundra) + 150 * tundra);
+            g = Math.round(gg * (1 - tundra) + 146 * tundra);
+            b = Math.round(gb * (1 - tundra) + 128 * tundra);
             bumpVal = Math.floor(landHeight * 180);
-          } else if (landHeight < 0.82) {
-            // Highlands / Brown Mountain Slopes
-            r = 110; g = 85; b = 60;
+          } else if (landHeight < 0.94 || tempC > 30) {
+            // Highlands: from green foothills to brown rock
+            const k = Math.min(1, (landHeight - 0.55) / 0.35);
+            r = Math.round(70 * (1 - k) + 112 * k);
+            g = Math.round(96 * (1 - k) + 88 * k);
+            b = Math.round(56 * (1 - k) + 64 * k);
             bumpVal = Math.floor(landHeight * 220);
           } else {
             // Alpine Mountain Peaks / Snow Caps
@@ -237,9 +280,9 @@ export function generatePhotorealisticTextures(
 
           // Generate night-side glowing city lights for habitable worlds!
           if (habitability.totalScore > 60 && landHeight > 0.08 && landHeight < 0.6 && !isPolarIce) {
-            const cityNoise = fbm3D(x * 25, y * 25, z * 25);
-            if (cityNoise > 0.68) {
-              nightVal = Math.floor((cityNoise - 0.68) * 3000);
+            const cityNoise = n01(fbm3D(x * 25, y * 25, z * 25));
+            if (cityNoise > 0.8) {
+              nightVal = Math.min(255, Math.floor((cityNoise - 0.8) * 1600));
             }
           }
         }
@@ -271,15 +314,16 @@ export function generatePhotorealisticTextures(
 
       // Fill Clouds (Multi-layered swirl cyclones)
       if (params.atmospherePressureAtm > 0.01) {
-        const cloudSwirl = fbm3D(x * 3.5 + y * 0.8, y * 3.5, z * 3.5 + x * 0.8, 5, 2.1, 0.55);
-        const cloudDetail = fbm3D(x * 10, y * 10, z * 10, 3, 2.0, 0.5);
-        const cloudDensity = (cloudSwirl * 0.7 + cloudDetail * 0.3) * cloudDensityMult;
+        const cloudSwirl = n01(fbm3D(x * 3.5 + y * 0.8, y * 3.5, z * 3.5 + x * 0.8, 5, 2.1, 0.55));
+        const cloudDetail = n01(fbm3D(x * 10, y * 10, z * 10, 3, 2.0, 0.5));
+        const cloudDensity = Math.min(1, (cloudSwirl * 0.7 + cloudDetail * 0.3) * (0.75 + cloudDensityMult * 0.25));
 
-        const baseThreshold = layerMode === 'thin' ? 0.52 : layerMode === 'toxic' ? 0.22 : 0.35;
-        const atmThreshold = Math.max(0.12, baseThreshold - params.atmospherePressureAtm * 0.1);
+        const baseThreshold = layerMode === 'thin' ? 0.64 : layerMode === 'toxic' ? 0.36 : 0.5;
+        const atmThreshold = Math.max(0.3, baseThreshold - Math.min(0.12, params.atmospherePressureAtm * 0.04));
 
         if (cloudDensity > atmThreshold) {
-          const rawAlpha = ((cloudDensity - atmThreshold) / (1 - atmThreshold)) * cloudAlphaCap;
+          // Soft edges so clouds read as clouds, not flat white patches
+          const rawAlpha = Math.pow((cloudDensity - atmThreshold) / (1 - atmThreshold), 0.75) * cloudAlphaCap * 0.85;
           const alpha = Math.min(255, Math.max(0, Math.floor(rawAlpha)));
           cloudData[idx] = cloudR;
           cloudData[idx + 1] = cloudG;

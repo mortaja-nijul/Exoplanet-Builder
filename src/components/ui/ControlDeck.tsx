@@ -9,6 +9,7 @@
 import React, { useState } from 'react';
 import { useExhibitStore } from '../../store/useExhibitStore';
 import { RotaryKnob } from './RotaryKnob';
+import { Tilt } from './Tilt';
 import { MixSlider } from './MixSlider';
 import { EonTimeLapse } from './EonTimeLapse';
 import { AtmosphereLayerSelector } from './AtmosphereLayerSelector';
@@ -50,9 +51,10 @@ const ToolButton: React.FC<{
   accent: string;
   onClick: () => void;
 }> = ({ icon, title, subtitle, badge, accent, onClick }) => (
+  <Tilt strength={1.6} className="rounded-2xl">
   <button
     onClick={onClick}
-    className="group glass-panel-interactive rounded-2xl p-3 flex items-center gap-3 text-left cursor-pointer"
+    className="group glass-panel-interactive w-full h-full rounded-2xl p-3 flex items-center gap-3 text-left cursor-pointer"
   >
     <span
       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
@@ -75,6 +77,7 @@ const ToolButton: React.FC<{
       <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
     )}
   </button>
+  </Tilt>
 );
 
 export const ControlDeck: React.FC = () => {
@@ -120,7 +123,7 @@ export const ControlDeck: React.FC = () => {
       </div>
 
       {/* Ready-made worlds */}
-      <div className="glass-panel rounded-2xl p-3 flex flex-col gap-2.5">
+      <Tilt strength={0.5} className="glass-panel rounded-2xl p-3 flex flex-col gap-2.5">
         <div className="flex items-center justify-between px-1">
           <span className="text-sm font-semibold font-heading text-white flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#22D3EE]" />
@@ -152,7 +155,7 @@ export const ControlDeck: React.FC = () => {
             );
           })}
         </div>
-      </div>
+      </Tilt>
 
       {/* Planet controls in tabs */}
       <div className="glass-panel rounded-2xl p-3 flex flex-col gap-3">

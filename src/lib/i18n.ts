@@ -82,6 +82,12 @@ export const translations = {
     stepOf: 'Step {n} of {total}',
     back: 'Back',
     next: 'Next',
+    viewLabel: 'View',
+    viewPlanet: 'Planet',
+    viewSystem: 'Star system',
+    zoneLegend: 'Green band: liquid water zone, {inner} to {outer} AU.',
+    zoneInside: 'Your planet is inside it.',
+    zoneOutside: 'Your planet is outside it.',
     tutorialSteps: [
       {
         title: 'Pick a star and an orbit',
@@ -172,6 +178,12 @@ export const translations = {
     stepOf: 'Paso {n} de {total}',
     back: 'Atrás',
     next: 'Siguiente',
+    viewLabel: 'Vista',
+    viewPlanet: 'Planeta',
+    viewSystem: 'Sistema estelar',
+    zoneLegend: 'Banda verde: zona de agua líquida, de {inner} a {outer} UA.',
+    zoneInside: 'Tu planeta está dentro.',
+    zoneOutside: 'Tu planeta está fuera.',
     tutorialSteps: [
       {
         title: '1. Ajusta la Distancia Estelar',
@@ -262,6 +274,12 @@ export const translations = {
     stepOf: '第 {n} 步，共 {total} 步',
     back: '上一步',
     next: '下一步',
+    viewLabel: '视图',
+    viewPlanet: '行星',
+    viewSystem: '恒星系统',
+    zoneLegend: '绿色区域：液态水带，{inner} 至 {outer} AU。',
+    zoneInside: '你的行星在其中。',
+    zoneOutside: '你的行星不在其中。',
     tutorialSteps: [
       {
         title: '1. 调整恒星距离',
