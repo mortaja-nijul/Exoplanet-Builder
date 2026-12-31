@@ -40,17 +40,32 @@ export const AstrobiologyModal: React.FC = () => {
         body: JSON.stringify({ params, habitability }),
       });
 
-      const json = await res.json();
+      const text = await res.text();
+      let json: { success?: boolean; data?: AstrobiologyReport; error?: string } | null = null;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = null;
+      }
+      if (!json) {
+        throw new Error(
+          res.status === 404
+            ? "The Bio-Probe can't reach its server from this page. Open the live site to scan your planet."
+            : 'The Bio-Probe could not finish the scan. Please try again in a moment.'
+        );
+      }
       if (json.success && json.data) {
         setReport(json.data);
         soundFx.playCelebration();
       } else {
         throw new Error(json.error || 'Failed to scan biogenic activity.');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Astrobiology probe error:', err);
       setErrorMsg(
-        err.message || 'Bio-probe scanner offline. Unable to complete biosignature scan.'
+        err instanceof TypeError
+          ? 'The Bio-Probe is offline. Check your internet connection and try again.'
+          : (err as Error).message || 'The Bio-Probe could not finish the scan. Please try again in a moment.'
       );
     } finally {
       setLoading(false);
